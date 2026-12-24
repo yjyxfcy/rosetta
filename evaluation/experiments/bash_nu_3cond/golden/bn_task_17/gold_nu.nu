@@ -1,0 +1,1 @@
+open --raw "orders.tsv" | lines | skip 1 | str join (char nl) | from tsv -n | group-by column6 | items {|k,v| let s = ($v | get column5 | into float | math sum); {key: $k, sum: $s}} | sort-by {|r| ($r.sum | into float)} -r | each {|r| $"($r.sum) ($r.key)"} | str join "\n"

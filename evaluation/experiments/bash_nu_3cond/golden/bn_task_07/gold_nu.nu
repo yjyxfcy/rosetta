@@ -1,0 +1,1 @@
+open --raw "access.log" | lines | each {|l| $l | split row "-" | get 0} | sort | uniq | first 5 | each {|x| $"($x)"} | str join "\n"

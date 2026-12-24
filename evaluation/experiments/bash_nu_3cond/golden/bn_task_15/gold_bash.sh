@@ -1,0 +1,1 @@
+tail -n +2 orders.tsv | awk '$7=="Electronics" {s+=$6; n++} END {printf "%.0f\n", s/n}'

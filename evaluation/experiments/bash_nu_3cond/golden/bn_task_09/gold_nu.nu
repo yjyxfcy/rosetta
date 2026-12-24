@@ -1,0 +1,1 @@
+open --raw "access.log" | lines | each {|l| $l | split row ' ' | get 8 } | sort | group-by {|x| $x} | items {|k,v| {column0: ($v | length), column1: $k}} | sort-by {|r| ($r.column1 | into float)} | each {|r| $"($r.column1) ($r.column0)"} | str join "\n"

@@ -1,0 +1,1 @@
+awk '{print $7}' access.log | sort | uniq -c | sort -rn | awk '$1 >= 3 {print $2, $1}'

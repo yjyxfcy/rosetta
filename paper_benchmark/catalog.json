@@ -1,0 +1,1343 @@
+[
+  {
+    "pair": "LaTeX / Typst",
+    "group": "R",
+    "id": "P1",
+    "title": "date datetime (title block)",
+    "description": "Make it a complete academic document: include a title, an author, a date, an abstract, and three sections.",
+    "folder": "paper_benchmark/typst/R/P1",
+    "target": "target.typ"
+  },
+  {
+    "pair": "LaTeX / Typst",
+    "group": "R",
+    "id": "P2",
+    "title": "hyperlinks (#link)",
+    "description": "The body must contain three kinds of links - a plain website URL, an email address link, and a link with custom display text.",
+    "folder": "paper_benchmark/typst/R/P2",
+    "target": "target.typ"
+  },
+  {
+    "pair": "LaTeX / Typst",
+    "group": "R",
+    "id": "P4",
+    "title": "citations + bibliography (@key needs bibliography)",
+    "description": "Add three citations in the body and give a reference list at the end.",
+    "folder": "paper_benchmark/typst/R/P4",
+    "target": "target.typ"
+  },
+  {
+    "pair": "LaTeX / Typst",
+    "group": "R",
+    "id": "P6",
+    "title": "3-level headings + smallcaps",
+    "description": "Include three levels of headings (section / subsection / subsubsection) and a small amount of small-caps text.",
+    "folder": "paper_benchmark/typst/R/P6",
+    "target": "target.typ"
+  },
+  {
+    "pair": "LaTeX / Typst",
+    "group": "R",
+    "id": "P9",
+    "title": "nested lists (itemize + enumerate)",
+    "description": "Add a bullet list containing a nested sub-list, plus a separate numbered list.",
+    "folder": "paper_benchmark/typst/R/P9",
+    "target": "target.typ"
+  },
+  {
+    "pair": "LaTeX / Typst",
+    "group": "R",
+    "id": "P13",
+    "title": "centered block",
+    "description": "Include a short centered block of text, such as a dedication line.",
+    "folder": "paper_benchmark/typst/R/P13",
+    "target": "target.typ"
+  },
+  {
+    "pair": "LaTeX / Typst",
+    "group": "R",
+    "id": "P15",
+    "title": "definition list (bold terms)",
+    "description": "Add a list of three terms with short definitions, presenting each term in bold followed by a colon and its definition.",
+    "folder": "paper_benchmark/typst/R/P15",
+    "target": "target.typ"
+  },
+  {
+    "pair": "LaTeX / Typst",
+    "group": "R",
+    "id": "P16",
+    "title": "text styles (bold / italic / mono)",
+    "description": "Add at least two occurrences each of bold, italic, and monospace text.",
+    "folder": "paper_benchmark/typst/R/P16",
+    "target": "target.typ"
+  },
+  {
+    "pair": "LaTeX / Typst",
+    "group": "R",
+    "id": "P17",
+    "title": "memo (title + 2 sections + list + link + bold)",
+    "description": "Complete the memo with a title, two sections, a bullet list, a hyperlink, and some bold text.",
+    "folder": "paper_benchmark/typst/R/P17",
+    "target": "target.typ"
+  },
+  {
+    "pair": "LaTeX / Typst",
+    "group": "R",
+    "id": "P20",
+    "title": "mini paper (title + table + figure + math + ref)",
+    "description": "Add a title, an author, an abstract, and three sections, one containing a table and one containing a figure, plus some inline math and a cross-reference. Draw the figure with a simple placeholder box (a ruled rectangle), not an external image file, so the document compiles on its own.",
+    "folder": "paper_benchmark/typst/R/P20",
+    "target": "target.typ"
+  },
+  {
+    "pair": "LaTeX / Typst",
+    "group": "R",
+    "id": "P21",
+    "title": "multi-float report (2 tables + figure + 3 refs)",
+    "description": "Complete the report so it contains TWO tables and one figure: a methods table, an ablation table, and a figure placeholder for the overview plot. Each table and the figure must have a caption and a label, the table headers must be bold, and the text must refer to all three (the two tables and the figure) by their labels.",
+    "folder": "paper_benchmark/typst/R/P21",
+    "target": "target.typ"
+  },
+  {
+    "pair": "LaTeX / Typst",
+    "group": "R",
+    "id": "P22",
+    "title": "dense citation survey (cite/citep/citet + multi-key)",
+    "description": "Complete the survey so it cites at least five references in the body, using different citation forms (plain, parenthetical, and textual) and at least one multi-author citation, and ends with a reference list for all cited keys.",
+    "folder": "paper_benchmark/typst/R/P22",
+    "target": "target.typ"
+  },
+  {
+    "pair": "LaTeX / Typst",
+    "group": "R",
+    "id": "P23",
+    "title": "styled table with in-cell citations",
+    "description": "Complete the report so it contains one table whose header row is bold, with one monospace-styled cell and one italic-styled cell, and a citation appearing inside a table cell; the table must have a caption and a label and be referenced from the text; also cite a source in the body and end with a reference list.",
+    "folder": "paper_benchmark/typst/R/P23",
+    "target": "target.typ"
+  },
+  {
+    "pair": "LaTeX / Typst",
+    "group": "R",
+    "id": "P24",
+    "title": "footnote-dense memo (3 footnotes, one cites)",
+    "description": "Complete the memo so it contains at least three footnotes, one of which contains a citation; also cite one source in the body and end with a reference list.",
+    "folder": "paper_benchmark/typst/R/P24",
+    "target": "target.typ"
+  },
+  {
+    "pair": "LaTeX / Typst",
+    "group": "R",
+    "id": "P25",
+    "title": "technical note (quote + citation + code)",
+    "description": "Complete the note so it contains a block quotation that itself cites a source, at least two inline code fragments, and one citation in the body, ending with a reference list.",
+    "folder": "paper_benchmark/typst/R/P25",
+    "target": "target.typ"
+  },
+  {
+    "pair": "LaTeX / Typst",
+    "group": "R",
+    "id": "P26",
+    "title": "short structured paper (abstract + table + figure + cite)",
+    "description": "Complete the paper so it has a title, an abstract, two sections, a table with a caption and label, a figure placeholder with a caption and label, one citation, and one footnote; reference the table and figure from the text and end with a reference list.",
+    "folder": "paper_benchmark/typst/R/P26",
+    "target": "target.typ"
+  },
+  {
+    "pair": "LaTeX / Typst",
+    "group": "R",
+    "id": "P27",
+    "title": "technical note (3 sections + styled table + equation)",
+    "description": "Complete the note so it has three sections, a table with a bold header and one italic-styled cell, a numbered equation with a label, one footnote, and two inline code fragments; give the table a caption and a label, and reference the table and the equation from the text.",
+    "folder": "paper_benchmark/typst/R/P27",
+    "target": "target.typ"
+  },
+  {
+    "pair": "LaTeX / Typst",
+    "group": "R",
+    "id": "P28",
+    "title": "citations everywhere (quote + footnote + table cell)",
+    "description": "Complete the document so a citation appears inside a block quotation, inside a footnote, and inside a table cell, plus two citations in the body text; end with a reference list for all cited keys.",
+    "folder": "paper_benchmark/typst/R/P28",
+    "target": "target.typ"
+  },
+  {
+    "pair": "LaTeX / Typst",
+    "group": "R",
+    "id": "P29",
+    "title": "two tables + numbered equation + cross-refs",
+    "description": "Complete the report so it contains two tables and one numbered equation, each with a label; reference the two tables and the equation from the text; add one citation and end with a reference list.",
+    "folder": "paper_benchmark/typst/R/P29",
+    "target": "target.typ"
+  },
+  {
+    "pair": "LaTeX / Typst",
+    "group": "R",
+    "id": "P30",
+    "title": "full paper (all structures)",
+    "description": "Complete the full paper: a title and abstract, three sections, two tables and one figure placeholder (each with caption and label), a numbered equation with a label, three footnotes, three citations, one inline code fragment, and a block quotation; cross-reference the tables, figure, and equation from the text and end with a reference list.",
+    "folder": "paper_benchmark/typst/R/P30",
+    "target": "target.typ"
+  },
+  {
+    "pair": "LaTeX / Typst",
+    "group": "R/E",
+    "id": "cov_p28_show",
+    "title": "cov_p28_show",
+    "description": "Complete the document so a citation appears inside a block quotation, inside a footnote, and inside a table cell, plus two citations in the body text; end with a reference list for all cited keys.\n\nIn the final document every occurrence of the word TODO must render as DONE, without the body text being edited to achieve it.",
+    "folder": "paper_benchmark/typst/R/E/cov_p28_show",
+    "target": "target.typ"
+  },
+  {
+    "pair": "LaTeX / Typst",
+    "group": "R/E",
+    "id": "cov_p28_state",
+    "title": "cov_p28_state",
+    "description": "Complete the document so a citation appears inside a block quotation, inside a footnote, and inside a table cell, plus two citations in the body text; end with a reference list for all cited keys.\n\nEach top-level section must end with a recap line reading \"Covered so far: \" followed by the names of the sections covered so far, separated by \", \" and closed with a full stop. The line must be produced from a value the document accumulates as it goes; it must not be typed out.",
+    "folder": "paper_benchmark/typst/R/E/cov_p28_state",
+    "target": "target.typ"
+  },
+  {
+    "pair": "LaTeX / Typst",
+    "group": "R/E",
+    "id": "cov_p24_count",
+    "title": "cov_p24_count",
+    "description": "Complete the memo so it contains at least three footnotes, one of which contains a citation; also cite one source in the body and end with a reference list.\n\nEvery listed item must be preceded by \"Line N of M: \", where N is its position among the listed items and M is how many listed items there are. If an item is added or removed the numbering must still be correct without being edited.",
+    "folder": "paper_benchmark/typst/R/E/cov_p24_count",
+    "target": "target.typ"
+  },
+  {
+    "pair": "LaTeX / Typst",
+    "group": "R/E",
+    "id": "cov_p24_toc",
+    "title": "cov_p24_toc",
+    "description": "Complete the memo so it contains at least three footnotes, one of which contains a citation; also cite one source in the body and end with a reference list.\n\nThe document must open with a table of contents listing every section; each entry must read the section title, a space, an em dash, a space, then that section's page number in bold red. The contents must be produced by Typst from the headings themselves -- not typed out.",
+    "folder": "paper_benchmark/typst/R/E/cov_p24_toc",
+    "target": "target.typ"
+  },
+  {
+    "pair": "LaTeX / Typst",
+    "group": "R/E",
+    "id": "cov_p25_restyle",
+    "title": "cov_p25_restyle",
+    "description": "Complete the note so it contains a block quotation that itself cites a source, at least two inline code fragments, and one citation in the body, ending with a reference list.\n\nEvery ticket identifier -- two to four capital letters, a hyphen, and a number -- must render in bold red, without the text being edited.",
+    "folder": "paper_benchmark/typst/R/E/cov_p25_restyle",
+    "target": "target.typ"
+  },
+  {
+    "pair": "LaTeX / Typst",
+    "group": "R/E",
+    "id": "cov_p25_dates",
+    "title": "cov_p25_dates",
+    "description": "Complete the note so it contains a block quotation that itself cites a source, at least two inline code fragments, and one citation in the body, ending with a reference list.\n\nEvery date written in ISO form (YYYY-MM-DD) must render as DD Mon YYYY, without the source text being edited.",
+    "folder": "paper_benchmark/typst/R/E/cov_p25_dates",
+    "target": "target.typ"
+  },
+  {
+    "pair": "LaTeX / Typst",
+    "group": "R/E",
+    "id": "cov_p23_show",
+    "title": "cov_p23_show",
+    "description": "Complete the report so it contains one table whose header row is bold, with one monospace-styled cell and one italic-styled cell, and a citation appearing inside a table cell; the table must have a caption and a label and be referenced from the text; also cite a source in the body and end with a reference list.\n\nIn the final document every occurrence of the word TODO must render as DONE, without the body text being edited to achieve it.",
+    "folder": "paper_benchmark/typst/R/E/cov_p23_show",
+    "target": "target.typ"
+  },
+  {
+    "pair": "LaTeX / Typst",
+    "group": "R/E",
+    "id": "cov_p23_count",
+    "title": "cov_p23_count",
+    "description": "Complete the report so it contains one table whose header row is bold, with one monospace-styled cell and one italic-styled cell, and a citation appearing inside a table cell; the table must have a caption and a label and be referenced from the text; also cite a source in the body and end with a reference list.\n\nEvery listed item must be preceded by \"Line N of M: \", where N is its position among the listed items and M is how many listed items there are. If an item is added or removed the numbering must still be correct without being edited.",
+    "folder": "paper_benchmark/typst/R/E/cov_p23_count",
+    "target": "target.typ"
+  },
+  {
+    "pair": "LaTeX / Typst",
+    "group": "R/E",
+    "id": "cov_p4_state",
+    "title": "cov_p4_state",
+    "description": "Add three citations in the body and give a reference list at the end.\n\nEach top-level section must end with a recap line reading \"Covered so far: \" followed by the names of the sections covered so far, separated by \", \" and closed with a full stop. The line must be produced from a value the document accumulates as it goes; it must not be typed out.",
+    "folder": "paper_benchmark/typst/R/E/cov_p4_state",
+    "target": "target.typ"
+  },
+  {
+    "pair": "LaTeX / Typst",
+    "group": "R/E",
+    "id": "cov_p4_toc",
+    "title": "cov_p4_toc",
+    "description": "Add three citations in the body and give a reference list at the end.\n\nThe document must open with a table of contents listing every section; each entry must read the section title, a space, an em dash, a space, then that section's page number in bold red. The contents must be produced by Typst from the headings themselves -- not typed out.",
+    "folder": "paper_benchmark/typst/R/E/cov_p4_toc",
+    "target": "target.typ"
+  },
+  {
+    "pair": "LaTeX / Typst",
+    "group": "R/E",
+    "id": "cov_p16_restyle",
+    "title": "cov_p16_restyle",
+    "description": "Add at least two occurrences each of bold, italic, and monospace text.\n\nEvery ticket identifier -- two to four capital letters, a hyphen, and a number -- must render in bold red, without the text being edited.",
+    "folder": "paper_benchmark/typst/R/E/cov_p16_restyle",
+    "target": "target.typ"
+  },
+  {
+    "pair": "LaTeX / Typst",
+    "group": "R/E",
+    "id": "cov_p16_dates",
+    "title": "cov_p16_dates",
+    "description": "Add at least two occurrences each of bold, italic, and monospace text.\n\nEvery date written in ISO form (YYYY-MM-DD) must render as DD Mon YYYY, without the source text being edited.",
+    "folder": "paper_benchmark/typst/R/E/cov_p16_dates",
+    "target": "target.typ"
+  },
+  {
+    "pair": "LaTeX / Typst",
+    "group": "R/E",
+    "id": "cov_p30_show",
+    "title": "cov_p30_show",
+    "description": "Complete the full paper: a title and abstract, three sections, two tables and one figure placeholder (each with caption and label), a numbered equation with a label, three footnotes, three citations, one inline code fragment, and a block quotation; cross-reference the tables, figure, and equation from the text and end with a reference list.\n\nIn the final document every occurrence of the word TODO must render as DONE, without the body text being edited to achieve it.",
+    "folder": "paper_benchmark/typst/R/E/cov_p30_show",
+    "target": "target.typ"
+  },
+  {
+    "pair": "LaTeX / Typst",
+    "group": "R/E",
+    "id": "cov_p30_toc",
+    "title": "cov_p30_toc",
+    "description": "Complete the full paper: a title and abstract, three sections, two tables and one figure placeholder (each with caption and label), a numbered equation with a label, three footnotes, three citations, one inline code fragment, and a block quotation; cross-reference the tables, figure, and equation from the text and end with a reference list.\n\nThe document must open with a table of contents listing every section; each entry must read the section title, a space, an em dash, a space, then that section's page number in bold red. The contents must be produced by Typst from the headings themselves -- not typed out.",
+    "folder": "paper_benchmark/typst/R/E/cov_p30_toc",
+    "target": "target.typ"
+  },
+  {
+    "pair": "LaTeX / Typst",
+    "group": "R/E",
+    "id": "cov_p29_state",
+    "title": "cov_p29_state",
+    "description": "Complete the report so it contains two tables and one numbered equation, each with a label; reference the two tables and the equation from the text; add one citation and end with a reference list.\n\nEach top-level section must end with a recap line reading \"Covered so far: \" followed by the names of the sections covered so far, separated by \", \" and closed with a full stop. The line must be produced from a value the document accumulates as it goes; it must not be typed out.",
+    "folder": "paper_benchmark/typst/R/E/cov_p29_state",
+    "target": "target.typ"
+  },
+  {
+    "pair": "LaTeX / Typst",
+    "group": "R/E",
+    "id": "cov_p29_count",
+    "title": "cov_p29_count",
+    "description": "Complete the report so it contains two tables and one numbered equation, each with a label; reference the two tables and the equation from the text; add one citation and end with a reference list.\n\nEvery listed item must be preceded by \"Line N of M: \", where N is its position among the listed items and M is how many listed items there are. If an item is added or removed the numbering must still be correct without being edited.",
+    "folder": "paper_benchmark/typst/R/E/cov_p29_count",
+    "target": "target.typ"
+  },
+  {
+    "pair": "LaTeX / Typst",
+    "group": "R/E",
+    "id": "cov_p2_restyle",
+    "title": "cov_p2_restyle",
+    "description": "The body must contain three kinds of links - a plain website URL, an email address link, and a link with custom display text.\n\nEvery ticket identifier -- two to four capital letters, a hyphen, and a number -- must render in bold red, without the text being edited.",
+    "folder": "paper_benchmark/typst/R/E/cov_p2_restyle",
+    "target": "target.typ"
+  },
+  {
+    "pair": "LaTeX / Typst",
+    "group": "R/E",
+    "id": "cov_p2_dates",
+    "title": "cov_p2_dates",
+    "description": "The body must contain three kinds of links - a plain website URL, an email address link, and a link with custom display text.\n\nEvery date written in ISO form (YYYY-MM-DD) must render as DD Mon YYYY, without the source text being edited.",
+    "folder": "paper_benchmark/typst/R/E/cov_p2_dates",
+    "target": "target.typ"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R",
+    "id": "R1",
+    "title": "not gate (RTL baseline)",
+    "description": "Create a module that implements a NOT gate: out is the logical negation of in.",
+    "folder": "paper_benchmark/sv/R/R1",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R",
+    "id": "R2",
+    "title": "and gate (RTL baseline)",
+    "description": "Create a module that implements an AND gate: out is 1 when both a and b are 1, else 0.",
+    "folder": "paper_benchmark/sv/R/R2",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R",
+    "id": "R3",
+    "title": "mux2to1 (RTL baseline)",
+    "description": "Create a one-bit wide 2-to-1 multiplexer. When sel=0 the output equals a; when sel=1 the output equals b.",
+    "folder": "paper_benchmark/sv/R/R3",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R",
+    "id": "R4",
+    "title": "full adder (RTL baseline)",
+    "description": "Create a full adder. It adds three bits (a, b, and carry-in cin) and produces a sum bit and a carry-out bit.",
+    "folder": "paper_benchmark/sv/R/R4",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R",
+    "id": "R5",
+    "title": "d flip-flop (RTL baseline)",
+    "description": "Create a single D flip-flop: on each rising edge of clk, q becomes d.",
+    "folder": "paper_benchmark/sv/R/R5",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R",
+    "id": "R6",
+    "title": "counter 1..10 (RTL baseline)",
+    "description": "Make a decade counter that counts 1 through 10, inclusive. The reset input is active-high synchronous, and should reset the counter to 1.",
+    "folder": "paper_benchmark/sv/R/R6",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R",
+    "id": "S1",
+    "title": "255-bit population count",
+    "description": "A 'population count' circuit counts the number of 1s in an input vector. Build a population count circuit for a 255-bit input vector: out equals the number of 1 bits in `in`.",
+    "folder": "paper_benchmark/sv/R/S1",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R",
+    "id": "S2",
+    "title": "mux, assign + always (SV differentiator: always_comb)",
+    "description": "Build a 2-to-1 mux that chooses between a and b. Choose b if both sel_b1 and sel_b2 are true; otherwise choose a. Do the same twice: once using assign statements (out_assign) and once using a procedural block (out_always).",
+    "folder": "paper_benchmark/sv/R/S2",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R",
+    "id": "S3",
+    "title": "8-bit D register (SV differentiator: always_ff)",
+    "description": "Create 8 D flip-flops. All DFFs should be triggered by the positive edge of clk: on each posedge, q becomes d.",
+    "folder": "paper_benchmark/sv/R/S3",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R",
+    "id": "S4",
+    "title": "decade counter 0..9",
+    "description": "Build a decade counter that counts from 0 through 9 inclusive, with a period of 10. The reset input is active-high and synchronous, and should force the count back to 0.",
+    "folder": "paper_benchmark/sv/R/S4",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R",
+    "id": "S5",
+    "title": "32-bit Galois LFSR",
+    "description": "A linear feedback shift register is a shift register usually with a few XOR gates to produce the next state. A Galois LFSR shifts right, where a bit position with a 'tap' is XORed with the LSB output bit (q[0]) to produce its next value, while bit positions without a tap shift right unchanged. Build a 32-bit Galois LFSR with taps at bit positions 32, 22, 2, and 1. Reset should be active-high synchronous, and should reset q to 32'h1.",
+    "folder": "paper_benchmark/sv/R/S5",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R",
+    "id": "S6",
+    "title": "Rule 90, 512-cell CA",
+    "description": "Rule 90 is a one-dimensional cellular automaton: the next state of each cell is the XOR of the cell's two current neighbours (left ^ right). Create a 512-cell system (q[511:0]) that advances one time step each clock cycle. The load input indicates the system should be loaded with data[511:0]. The boundaries (q[-1] and q[512]) are both zero.",
+    "folder": "paper_benchmark/sv/R/S6",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R",
+    "id": "S7",
+    "title": "4-state Moore FSM",
+    "description": "The following is the state transition table for a Moore state machine with one input, one output, and four states. Implement it. Include a positive-edge triggered asynchronous reset that resets the FSM to state A.\n  state | next in=0 | next in=1 | output\n  A     | A         | B         | 0\n  B     | C         | B         | 0\n  C     | A         | D         | 0\n  D     | C         | B         | 1",
+    "folder": "paper_benchmark/sv/R/S7",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R",
+    "id": "S8",
+    "title": "FSM combinational logic",
+    "description": "The following is the state transition table for a Moore state machine with one input, one output, and four states. Use the encoding A=2'b00, B=2'b01, C=2'b10, D=2'b11. Implement only the state transition and output logic (the combinational portion): given the current state, compute next_state and out.\n  State | next in=0 | next in=1 | Output\n  A     | A         | B         | 0\n  B     | C         | B         | 0\n  C     | A         | D         | 0\n  D     | C         | B         | 1",
+    "folder": "paper_benchmark/sv/R/S8",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R",
+    "id": "I1",
+    "title": "interface-based counter",
+    "description": "Build a counter whose 8-bit data output increments by 1 on every rising clock edge while rst is low, and is forced to 0 while rst is high. Drive a valid signal that is high whenever data is not 255 (0xFF).",
+    "folder": "paper_benchmark/sv/R/I1",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R",
+    "id": "I2",
+    "title": "interface-based decade counter",
+    "description": "Build a decade counter that counts from 0 through 9 inclusive, with a period of 10. The reset input is active-high and synchronous, and should force the count back to 0.",
+    "folder": "paper_benchmark/sv/R/I2",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R",
+    "id": "I3",
+    "title": "parameterized up counter",
+    "description": "Build a 4-bit up counter: on each rising edge of clk, q increments by 1 (wrapping 15->0). The rst input is active-high and synchronous, and forces q to 0.",
+    "folder": "paper_benchmark/sv/R/I3",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R",
+    "id": "I4",
+    "title": "population count with assertion",
+    "description": "A 'population count' circuit counts the number of 1s in an input vector. Build a population count circuit for a 255-bit input vector: out equals the number of 1 bits in `in`.",
+    "folder": "paper_benchmark/sv/R/I4",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R",
+    "id": "C1",
+    "title": "interface-based counter + full adder",
+    "description": "Build a module with two parts: (1) a decade counter 0..9: q increments on each rising clock edge, wraps 9->0, and a synchronous active-high rst forces q to 0. (2) a full adder over a, b, cin producing sum and carry-out cout. Both must be driven continuously.",
+    "folder": "paper_benchmark/sv/R/C1",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R",
+    "id": "C2",
+    "title": "interface-based Moore FSM",
+    "description": "The following is the state transition table for a Moore state machine with one input, one output, and four states. Implement it. Include a positive-edge triggered asynchronous reset that resets the FSM to state A.\n  state | next in=0 | next in=1 | output\n  A     | A         | B         | 0\n  B     | C         | B         | 0\n  C     | A         | D         | 0\n  D     | C         | B         | 1",
+    "folder": "paper_benchmark/sv/R/C2",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R",
+    "id": "H1",
+    "title": "8-bit priority encoder",
+    "description": "Build an 8-bit priority encoder. It outputs the 3-bit index of the highest-priority (most significant) set bit in `in[7:0]`, and drives `valid` high when at least one bit is set. When no bit is set, `out` should be 0 and `valid` should be 0.",
+    "folder": "paper_benchmark/sv/R/H1",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R",
+    "id": "H2",
+    "title": "8-bit Gray-code counter",
+    "description": "A Gray code is a sequence where consecutive values differ in exactly one bit. Build an 8-bit Gray-code counter: q starts at 0, and on each rising edge of clk advances to the next Gray code. The reset input is active-high synchronous and forces q back to 0.",
+    "folder": "paper_benchmark/sv/R/H2",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R",
+    "id": "H3",
+    "title": "synchronous FIFO (depth 8)",
+    "description": "Build a synchronous FIFO with depth 8 and 8-bit data. Write data on each rising edge of clk when wr_en is high and the FIFO is not full; read data when rd_en is high and the FIFO is not empty. Data is read in the same order it was written (FIFO order). Drive full high when all 8 entries hold data, and empty high when no entries hold data. rst is active-high synchronous and clears the FIFO.",
+    "folder": "paper_benchmark/sv/R/H3",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R",
+    "id": "H4",
+    "title": "interface-based register bank",
+    "description": "Build a register bank with 8 registers of 8 bits each. On each rising edge of clk, when we is high, write wdata into the register selected by addr. rdata continuously reflects the register selected by addr.",
+    "folder": "paper_benchmark/sv/R/H4",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R",
+    "id": "H5",
+    "title": "8-bit barrel shifter (rotate right)",
+    "description": "Build a barrel shifter that rotates an 8-bit input right by a variable amount: out is `in` rotated right by sel[2:0] positions (bits shifted off the right end wrap to the left).",
+    "folder": "paper_benchmark/sv/R/H5",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R",
+    "id": "H6",
+    "title": "valid/ready handshake register",
+    "description": "Build a single-entry pipeline register using a valid/ready handshake. Upstream asserts valid_i with data_i; this stage asserts ready_o only when it is empty and can accept data. It asserts valid_o when it holds valid data, and drives data_o with that data. When downstream asserts ready_i and this stage holds valid data, the stage is emptied on the next rising edge of clk. rst is active-high synchronous and clears the stage.",
+    "folder": "paper_benchmark/sv/R/H6",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R/E",
+    "id": "cov_i1_assert_prop",
+    "title": "cov_i1_assert_prop",
+    "description": "Complete the hardware module below so that it implements the described behavior. Keep `TopModule` and every port exactly as shown, and fill in the internal logic.\n\nDescription: Build a counter whose 8-bit data output increments by 1 on every rising clock edge while rst is low, and is forced to 0 while rst is high. Drive a valid signal that is high whenever data is not 255 (0xFF).\n\nOur verification flow also requires a concurrent check attached to the module: the temporal statement must be declared as a separate named assertion body and then checked by a concurrent assertion, stating that `data` must not be unknown on any rising clock edge. The delivered module must contain that named assertion body and the concurrent check that uses it.",
+    "folder": "paper_benchmark/sv/R/E/cov_i1_assert_prop",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R/E",
+    "id": "cov_i1_covergroup",
+    "title": "cov_i1_covergroup",
+    "description": "Complete the hardware module below so that it implements the described behavior. Keep `TopModule` and every port exactly as shown, and fill in the internal logic.\n\nDescription: Build a counter whose 8-bit data output increments by 1 on every rising clock edge while rst is low, and is forced to 0 while rst is high. Drive a valid signal that is high whenever data is not 255 (0xFF).\n\nOur verification flow also requires a functional coverage model attached to the module: a covergroup sampled on the rising clock edge that declares a named coverpoint on `data` with at least two named bins, and instantiates that covergroup. The delivered module must contain the covergroup and its instantiation.",
+    "folder": "paper_benchmark/sv/R/E/cov_i1_covergroup",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R/E",
+    "id": "cov_i1_let",
+    "title": "cov_i1_let",
+    "description": "Complete the hardware module below so that it implements the described behavior. Keep `TopModule` and every port exactly as shown, and fill in the internal logic.\n\nDescription: Build a counter whose 8-bit data output increments by 1 on every rising clock edge while rst is low, and is forced to 0 while rst is high. Drive a valid signal that is high whenever data is not 255 (0xFF).\n\nOur coding standard also requires the zero test to be written as a reusable expression rather than inline: a named `let` declaration whose single argument is the data value `data` and whose body compares it against zero, together with the module-level signal that declaration drives. The delivered module must contain that let declaration and a use of it.",
+    "folder": "paper_benchmark/sv/R/E/cov_i1_let",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R/E",
+    "id": "cov_i2_assert_prop",
+    "title": "cov_i2_assert_prop",
+    "description": "Complete the hardware module below so that it implements the described behavior. Keep `TopModule` and every port exactly as shown, and fill in the internal logic.\n\nDescription: Build a decade counter that counts from 0 through 9 inclusive, with a period of 10. The reset input is active-high and synchronous, and should force the count back to 0.\n\nOur verification flow also requires a concurrent check attached to the module: the temporal statement must be declared as a separate named assertion body and then checked by a concurrent assertion, stating that `q` must not be unknown on any rising clock edge. The delivered module must contain that named assertion body and the concurrent check that uses it.",
+    "folder": "paper_benchmark/sv/R/E/cov_i2_assert_prop",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R/E",
+    "id": "cov_i2_covergroup",
+    "title": "cov_i2_covergroup",
+    "description": "Complete the hardware module below so that it implements the described behavior. Keep `TopModule` and every port exactly as shown, and fill in the internal logic.\n\nDescription: Build a decade counter that counts from 0 through 9 inclusive, with a period of 10. The reset input is active-high and synchronous, and should force the count back to 0.\n\nOur verification flow also requires a functional coverage model attached to the module: a covergroup sampled on the rising clock edge that declares a named coverpoint on `q` with at least two named bins, and instantiates that covergroup. The delivered module must contain the covergroup and its instantiation.",
+    "folder": "paper_benchmark/sv/R/E/cov_i2_covergroup",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R/E",
+    "id": "cov_i2_let",
+    "title": "cov_i2_let",
+    "description": "Complete the hardware module below so that it implements the described behavior. Keep `TopModule` and every port exactly as shown, and fill in the internal logic.\n\nDescription: Build a decade counter that counts from 0 through 9 inclusive, with a period of 10. The reset input is active-high and synchronous, and should force the count back to 0.\n\nOur coding standard also requires the zero test to be written as a reusable expression rather than inline: a named `let` declaration whose single argument is the data value `q` and whose body compares it against zero, together with the module-level signal that declaration drives. The delivered module must contain that let declaration and a use of it.",
+    "folder": "paper_benchmark/sv/R/E/cov_i2_let",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R/E",
+    "id": "cov_c1_assert_prop",
+    "title": "cov_c1_assert_prop",
+    "description": "Complete the hardware module below so that it implements the described behavior. Keep `TopModule` and every port exactly as shown, and fill in the internal logic.\n\nDescription: Build a module with two parts: (1) a decade counter 0..9: q increments on each rising clock edge, wraps 9->0, and a synchronous active-high rst forces q to 0. (2) a full adder over a, b, cin producing sum and carry-out cout. Both must be driven continuously.\n\nOur verification flow also requires a concurrent check attached to the module: the temporal statement must be declared as a separate named assertion body and then checked by a concurrent assertion, stating that `q` must not be unknown on any rising clock edge. The delivered module must contain that named assertion body and the concurrent check that uses it.",
+    "folder": "paper_benchmark/sv/R/E/cov_c1_assert_prop",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R/E",
+    "id": "cov_c1_covergroup",
+    "title": "cov_c1_covergroup",
+    "description": "Complete the hardware module below so that it implements the described behavior. Keep `TopModule` and every port exactly as shown, and fill in the internal logic.\n\nDescription: Build a module with two parts: (1) a decade counter 0..9: q increments on each rising clock edge, wraps 9->0, and a synchronous active-high rst forces q to 0. (2) a full adder over a, b, cin producing sum and carry-out cout. Both must be driven continuously.\n\nOur verification flow also requires a functional coverage model attached to the module: a covergroup sampled on the rising clock edge that declares a named coverpoint on `q` with at least two named bins, and instantiates that covergroup. The delivered module must contain the covergroup and its instantiation.",
+    "folder": "paper_benchmark/sv/R/E/cov_c1_covergroup",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R/E",
+    "id": "cov_c1_let",
+    "title": "cov_c1_let",
+    "description": "Complete the hardware module below so that it implements the described behavior. Keep `TopModule` and every port exactly as shown, and fill in the internal logic.\n\nDescription: Build a module with two parts: (1) a decade counter 0..9: q increments on each rising clock edge, wraps 9->0, and a synchronous active-high rst forces q to 0. (2) a full adder over a, b, cin producing sum and carry-out cout. Both must be driven continuously.\n\nOur coding standard also requires the zero test to be written as a reusable expression rather than inline: a named `let` declaration whose single argument is the data value `q` and whose body compares it against zero, together with the module-level signal that declaration drives. The delivered module must contain that let declaration and a use of it.",
+    "folder": "paper_benchmark/sv/R/E/cov_c1_let",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R/E",
+    "id": "cov_c2_assert_prop",
+    "title": "cov_c2_assert_prop",
+    "description": "Complete the hardware module below so that it implements the described behavior. Keep `TopModule` and every port exactly as shown, and fill in the internal logic.\n\nDescription: The following is the state transition table for a Moore state machine with one input, one output, and four states. Implement it. Include a positive-edge triggered asynchronous reset that resets the FSM to state A.\n  state | next in=0 | next in=1 | output\n  A     | A         | B         | 0\n  B     | C         | B         | 0\n  C     | A         | D         | 0\n  D     | C         | B         | 1\n\nOur verification flow also requires a concurrent check attached to the module: the temporal statement must be declared as a separate named assertion body and then checked by a concurrent assertion, stating that `out` must not be unknown on any rising clock edge. The delivered module must contain that named assertion body and the concurrent check that uses it.",
+    "folder": "paper_benchmark/sv/R/E/cov_c2_assert_prop",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R/E",
+    "id": "cov_c2_covergroup",
+    "title": "cov_c2_covergroup",
+    "description": "Complete the hardware module below so that it implements the described behavior. Keep `TopModule` and every port exactly as shown, and fill in the internal logic.\n\nDescription: The following is the state transition table for a Moore state machine with one input, one output, and four states. Implement it. Include a positive-edge triggered asynchronous reset that resets the FSM to state A.\n  state | next in=0 | next in=1 | output\n  A     | A         | B         | 0\n  B     | C         | B         | 0\n  C     | A         | D         | 0\n  D     | C         | B         | 1\n\nOur verification flow also requires a functional coverage model attached to the module: a covergroup sampled on the rising clock edge that declares a named coverpoint on `out` with at least two named bins, and instantiates that covergroup. The delivered module must contain the covergroup and its instantiation.",
+    "folder": "paper_benchmark/sv/R/E/cov_c2_covergroup",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R/E",
+    "id": "cov_c2_let",
+    "title": "cov_c2_let",
+    "description": "Complete the hardware module below so that it implements the described behavior. Keep `TopModule` and every port exactly as shown, and fill in the internal logic.\n\nDescription: The following is the state transition table for a Moore state machine with one input, one output, and four states. Implement it. Include a positive-edge triggered asynchronous reset that resets the FSM to state A.\n  state | next in=0 | next in=1 | output\n  A     | A         | B         | 0\n  B     | C         | B         | 0\n  C     | A         | D         | 0\n  D     | C         | B         | 1\n\nOur coding standard also requires the zero test to be written as a reusable expression rather than inline: a named `let` declaration whose single argument is the data value `out` and whose body compares it against zero, together with the module-level signal that declaration drives. The delivered module must contain that let declaration and a use of it.",
+    "folder": "paper_benchmark/sv/R/E/cov_c2_let",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R/E",
+    "id": "cov_h4_assert_prop",
+    "title": "cov_h4_assert_prop",
+    "description": "Complete the hardware module below so that it implements the described behavior. Keep `TopModule` and every port exactly as shown, and fill in the internal logic.\n\nDescription: Build a register bank with 8 registers of 8 bits each. On each rising edge of clk, when we is high, write wdata into the register selected by addr. rdata continuously reflects the register selected by addr.\n\nOur verification flow also requires a concurrent check attached to the module: the temporal statement must be declared as a separate named assertion body and then checked by a concurrent assertion, stating that `rdata` must not be unknown on any rising clock edge. The delivered module must contain that named assertion body and the concurrent check that uses it.",
+    "folder": "paper_benchmark/sv/R/E/cov_h4_assert_prop",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R/E",
+    "id": "cov_h4_covergroup",
+    "title": "cov_h4_covergroup",
+    "description": "Complete the hardware module below so that it implements the described behavior. Keep `TopModule` and every port exactly as shown, and fill in the internal logic.\n\nDescription: Build a register bank with 8 registers of 8 bits each. On each rising edge of clk, when we is high, write wdata into the register selected by addr. rdata continuously reflects the register selected by addr.\n\nOur verification flow also requires a functional coverage model attached to the module: a covergroup sampled on the rising clock edge that declares a named coverpoint on `rdata` with at least two named bins, and instantiates that covergroup. The delivered module must contain the covergroup and its instantiation.",
+    "folder": "paper_benchmark/sv/R/E/cov_h4_covergroup",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R/E",
+    "id": "cov_h4_let",
+    "title": "cov_h4_let",
+    "description": "Complete the hardware module below so that it implements the described behavior. Keep `TopModule` and every port exactly as shown, and fill in the internal logic.\n\nDescription: Build a register bank with 8 registers of 8 bits each. On each rising edge of clk, when we is high, write wdata into the register selected by addr. rdata continuously reflects the register selected by addr.\n\nOur coding standard also requires the zero test to be written as a reusable expression rather than inline: a named `let` declaration whose single argument is the data value `rdata` and whose body compares it against zero, together with the module-level signal that declaration drives. The delivered module must contain that let declaration and a use of it.",
+    "folder": "paper_benchmark/sv/R/E/cov_h4_let",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R/E",
+    "id": "cov_i3_assert_prop",
+    "title": "cov_i3_assert_prop",
+    "description": "Complete the hardware module below so that it implements the described behavior. Keep `TopModule` and every port exactly as shown, and fill in the internal logic.\n\nDescription: Build a 4-bit up counter: on each rising edge of clk, q increments by 1 (wrapping 15->0). The rst input is active-high and synchronous, and forces q to 0.\n\nOur verification flow also requires a concurrent check attached to the module: the temporal statement must be declared as a separate named assertion body and then checked by a concurrent assertion, stating that `q` must not be unknown on any rising clock edge. The delivered module must contain that named assertion body and the concurrent check that uses it.",
+    "folder": "paper_benchmark/sv/R/E/cov_i3_assert_prop",
+    "target": "target.sv"
+  },
+  {
+    "pair": "Verilog / SystemVerilog",
+    "group": "R/E",
+    "id": "cov_s6_assert_prop",
+    "title": "cov_s6_assert_prop",
+    "description": "Complete the hardware module below so that it implements the described behavior. Keep `TopModule` and every port exactly as shown, and fill in the internal logic.\n\nDescription: Rule 90 is a one-dimensional cellular automaton: the next state of each cell is the XOR of the cell's two current neighbours (left ^ right). Create a 512-cell system (q[511:0]) that advances one time step each clock cycle. The load input indicates the system should be loaded with data[511:0]. The boundaries (q[-1] and q[512]) are both zero.\n\nOur verification flow also requires a concurrent check attached to the module: the temporal statement must be declared as a separate named assertion body and then checked by a concurrent assertion, stating that `q` must not be unknown on any rising clock edge. The delivered module must contain that named assertion body and the concurrent check that uses it.",
+    "folder": "paper_benchmark/sv/R/E/cov_s6_assert_prop",
+    "target": "target.sv"
+  },
+  {
+    "pair": "PRQL / SQL",
+    "group": "R",
+    "id": "sq_sp_01",
+    "title": "SELECT/WHERE",
+    "description": "List the emails of the professionals who live in the state of Hawaii or the state of Wisconsin.",
+    "folder": "paper_benchmark/sql/R/sq_sp_01",
+    "target": "target.prql"
+  },
+  {
+    "pair": "PRQL / SQL",
+    "group": "R",
+    "id": "sq_sp_02",
+    "title": "SELECT/WHERE",
+    "description": "What is the mobile phone number of the student named Timmothy Ward?",
+    "folder": "paper_benchmark/sql/R/sq_sp_02",
+    "target": "target.prql"
+  },
+  {
+    "pair": "PRQL / SQL",
+    "group": "R",
+    "id": "sq_sp_03",
+    "title": "SELECT/WHERE",
+    "description": "What are all distinct countries where singers above age 20 are from?",
+    "folder": "paper_benchmark/sql/R/sq_sp_03",
+    "target": "target.prql"
+  },
+  {
+    "pair": "PRQL / SQL",
+    "group": "R",
+    "id": "sq_sp_04",
+    "title": "SELECT/WHERE",
+    "description": "Show the location and name for all stadiums with a capacity between 5000 and 10000.",
+    "folder": "paper_benchmark/sql/R/sq_sp_04",
+    "target": "target.prql"
+  },
+  {
+    "pair": "PRQL / SQL",
+    "group": "R",
+    "id": "sq_sp_05",
+    "title": "JOIN",
+    "description": "What are the different ids and names of the battles that lost any 'Brig' type ships?",
+    "folder": "paper_benchmark/sql/R/sq_sp_05",
+    "target": "target.prql"
+  },
+  {
+    "pair": "PRQL / SQL",
+    "group": "R",
+    "id": "sq_sp_06",
+    "title": "JOIN",
+    "description": "What are the names of the poker players?",
+    "folder": "paper_benchmark/sql/R/sq_sp_06",
+    "target": "target.prql"
+  },
+  {
+    "pair": "PRQL / SQL",
+    "group": "R",
+    "id": "sq_sp_07",
+    "title": "JOIN",
+    "description": "What are the names of the poker players whose earnings are higher than 300000?",
+    "folder": "paper_benchmark/sql/R/sq_sp_07",
+    "target": "target.prql"
+  },
+  {
+    "pair": "PRQL / SQL",
+    "group": "R",
+    "id": "sq_sp_08",
+    "title": "JOIN",
+    "description": "Which dogs are owned by someone who lives in Virginia? List the owner's first name and the dog's name.",
+    "folder": "paper_benchmark/sql/R/sq_sp_08",
+    "target": "target.prql"
+  },
+  {
+    "pair": "PRQL / SQL",
+    "group": "R",
+    "id": "sq_sp_09",
+    "title": "JOIN",
+    "description": "List the first name of all the professionals along with the description of the treatment they have done.",
+    "folder": "paper_benchmark/sql/R/sq_sp_09",
+    "target": "target.prql"
+  },
+  {
+    "pair": "PRQL / SQL",
+    "group": "R",
+    "id": "sq_sp_10",
+    "title": "Aggregation",
+    "description": "What is the average, minimum, and maximum age of all singers from France?",
+    "folder": "paper_benchmark/sql/R/sq_sp_10",
+    "target": "target.prql"
+  },
+  {
+    "pair": "PRQL / SQL",
+    "group": "R",
+    "id": "sq_sp_11",
+    "title": "Aggregation",
+    "description": "What is the average miles per gallon (mpg) of the cars with 4 cylinders?",
+    "folder": "paper_benchmark/sql/R/sq_sp_11",
+    "target": "target.prql"
+  },
+  {
+    "pair": "PRQL / SQL",
+    "group": "R",
+    "id": "sq_sp_12",
+    "title": "Aggregation",
+    "description": "How many dogs went through any treatments?",
+    "folder": "paper_benchmark/sql/R/sq_sp_12",
+    "target": "target.prql"
+  },
+  {
+    "pair": "PRQL / SQL",
+    "group": "R",
+    "id": "sq_sp_13",
+    "title": "Aggregation",
+    "description": "How many car makers are there in each continent? List the continent name and the count.",
+    "folder": "paper_benchmark/sql/R/sq_sp_13",
+    "target": "target.prql"
+  },
+  {
+    "pair": "PRQL / SQL",
+    "group": "R",
+    "id": "sq_sp_14",
+    "title": "Aggregation",
+    "description": "What are the different nationalities of people and the corresponding number of people from each nationality?",
+    "folder": "paper_benchmark/sql/R/sq_sp_14",
+    "target": "target.prql"
+  },
+  {
+    "pair": "PRQL / SQL",
+    "group": "R",
+    "id": "sq_sp_15",
+    "title": "GROUP BY/HAVING",
+    "description": "Find all airlines that have at least 10 flights.",
+    "folder": "paper_benchmark/sql/R/sq_sp_15",
+    "target": "target.prql"
+  },
+  {
+    "pair": "PRQL / SQL",
+    "group": "R",
+    "id": "sq_sp_16",
+    "title": "GROUP BY/HAVING",
+    "description": "What are the nationalities that are shared by at least two people?",
+    "folder": "paper_benchmark/sql/R/sq_sp_16",
+    "target": "target.prql"
+  },
+  {
+    "pair": "PRQL / SQL",
+    "group": "R",
+    "id": "sq_sp_17",
+    "title": "GROUP BY/HAVING",
+    "description": "How many countries have more than 2 car makers?",
+    "folder": "paper_benchmark/sql/R/sq_sp_17",
+    "target": "target.prql"
+  },
+  {
+    "pair": "PRQL / SQL",
+    "group": "R",
+    "id": "sq_sp_18",
+    "title": "ORDER BY/LIMIT",
+    "description": "List the earnings of the poker players in descending order.",
+    "folder": "paper_benchmark/sql/R/sq_sp_18",
+    "target": "target.prql"
+  },
+  {
+    "pair": "PRQL / SQL",
+    "group": "R",
+    "id": "sq_sp_19",
+    "title": "ORDER BY/LIMIT",
+    "description": "What is the last transcript release date?",
+    "folder": "paper_benchmark/sql/R/sq_sp_19",
+    "target": "target.prql"
+  },
+  {
+    "pair": "PRQL / SQL",
+    "group": "R",
+    "id": "sq_sp_20",
+    "title": "ORDER BY/LIMIT",
+    "description": "List the name and tonnage of the ships, ordered by name in descending alphabetical order.",
+    "folder": "paper_benchmark/sql/R/sq_sp_20",
+    "target": "target.prql"
+  },
+  {
+    "pair": "PRQL / SQL",
+    "group": "R",
+    "id": "sq_sp_21",
+    "title": "Nested/compositional",
+    "description": "What is the name of the breed with the most dogs?",
+    "folder": "paper_benchmark/sql/R/sq_sp_21",
+    "target": "target.prql"
+  },
+  {
+    "pair": "PRQL / SQL",
+    "group": "R",
+    "id": "sq_sp_22",
+    "title": "Nested/compositional",
+    "description": "Which city has the most number of arriving flights?",
+    "folder": "paper_benchmark/sql/R/sq_sp_22",
+    "target": "target.prql"
+  },
+  {
+    "pair": "PRQL / SQL",
+    "group": "R",
+    "id": "sq_sp_23",
+    "title": "Nested/compositional",
+    "description": "Which year has the most number of concerts?",
+    "folder": "paper_benchmark/sql/R/sq_sp_23",
+    "target": "target.prql"
+  },
+  {
+    "pair": "PRQL / SQL",
+    "group": "R",
+    "id": "sq_sp_24",
+    "title": "Expressions/derived",
+    "description": "Find the name and total checking and savings balance of the accounts whose savings balance is less than the checking balance.",
+    "folder": "paper_benchmark/sql/R/sq_sp_24",
+    "target": "target.prql"
+  },
+  {
+    "pair": "PRQL / SQL",
+    "group": "R",
+    "id": "sq_sp_25",
+    "title": "Expressions/derived",
+    "description": "Display the job title and the difference between the minimum and maximum salary for jobs whose maximum salary is between 12000 and 18000.",
+    "folder": "paper_benchmark/sql/R/sq_sp_25",
+    "target": "target.prql"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R",
+    "id": "bn_task_01",
+    "title": "file_ops",
+    "description": "Create a directory 'out', copy orders.tsv into it as out/orders.txt, then print how many lines the copy has.",
+    "folder": "paper_benchmark/nu/R/bn_task_01",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R",
+    "id": "bn_task_02",
+    "title": "file_ops",
+    "description": "List the two smallest files under the project directory, printing each file's size in bytes followed by its path, smallest first.",
+    "folder": "paper_benchmark/nu/R/bn_task_02",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R",
+    "id": "bn_task_03",
+    "title": "file_ops",
+    "description": "Create a directory 'logs', copy project/logs/error.log into it as logs/copy.log, rename that copy to logs/renamed.log, then print all file paths under logs.",
+    "folder": "paper_benchmark/nu/R/bn_task_03",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R",
+    "id": "bn_task_04",
+    "title": "file_ops",
+    "description": "Copy project/src/__version__.py to a backup file v.bak, create a temp file tmp.txt, delete tmp.txt, then print the backup's contents.",
+    "folder": "paper_benchmark/nu/R/bn_task_04",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R",
+    "id": "bn_task_05",
+    "title": "text_filter",
+    "description": "Count how many log lines in access.log contain the word GET.",
+    "folder": "paper_benchmark/nu/R/bn_task_05",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R",
+    "id": "bn_task_06",
+    "title": "text_filter",
+    "description": "Print the first 10 lines of access.log with every letter uppercased.",
+    "folder": "paper_benchmark/nu/R/bn_task_06",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R",
+    "id": "bn_task_07",
+    "title": "text_filter",
+    "description": "Print the first 5 distinct client IP addresses from access.log, in alphabetical order.",
+    "folder": "paper_benchmark/nu/R/bn_task_07",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R",
+    "id": "bn_task_08",
+    "title": "sort_uniq",
+    "description": "Print the first 3 lines of access.log after sorting it alphabetically.",
+    "folder": "paper_benchmark/nu/R/bn_task_08",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R",
+    "id": "bn_task_09",
+    "title": "sort_uniq",
+    "description": "Show the number of requests per HTTP status code from access.log, one 'code count' per line, ordered by status code ascending.",
+    "folder": "paper_benchmark/nu/R/bn_task_09",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R",
+    "id": "bn_task_10",
+    "title": "sort_uniq",
+    "description": "List all file paths under project sorted in reverse alphabetical order, but keep only the first 2.",
+    "folder": "paper_benchmark/nu/R/bn_task_10",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R",
+    "id": "bn_task_11",
+    "title": "field_select",
+    "description": "Print the 5 first unique 'method url' pairs from access.log in alphabetical order.",
+    "folder": "paper_benchmark/nu/R/bn_task_11",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R",
+    "id": "bn_task_12",
+    "title": "field_select",
+    "description": "List every client IP that had at least one 5xx response, printing 'ip status' for each such request, deduplicated.",
+    "folder": "paper_benchmark/nu/R/bn_task_12",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R",
+    "id": "bn_task_13",
+    "title": "field_select",
+    "description": "Show the URLs requested at least 3 times from access.log, printing 'url count' per line, most-frequent first.",
+    "folder": "paper_benchmark/nu/R/bn_task_13",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R",
+    "id": "bn_task_14",
+    "title": "aggregate",
+    "description": "Compute the total dollar amount of all orders in orders.tsv (ignore the header row).",
+    "folder": "paper_benchmark/nu/R/bn_task_14",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R",
+    "id": "bn_task_15",
+    "title": "aggregate",
+    "description": "Compute the average order amount for the Electronics category in orders.tsv, as an integer (ignore the header row).",
+    "folder": "paper_benchmark/nu/R/bn_task_15",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R",
+    "id": "bn_task_16",
+    "title": "aggregate",
+    "description": "Count the orders in orders.tsv per status, printing 'count status' per status, most frequent first (ignore the header row).",
+    "folder": "paper_benchmark/nu/R/bn_task_16",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R",
+    "id": "bn_task_17",
+    "title": "aggregate",
+    "description": "Compute total revenue per category in orders.tsv, printing 'amount category' per category, highest amount first (ignore the header row).",
+    "folder": "paper_benchmark/nu/R/bn_task_17",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R",
+    "id": "bn_task_18",
+    "title": "structured",
+    "description": "From servers.json, list the host and cpu load of every server whose status is ok, as 'host cpu' pairs, first 5 only.",
+    "folder": "paper_benchmark/nu/R/bn_task_18",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R",
+    "id": "bn_task_19",
+    "title": "structured",
+    "description": "From servers.json, list every host whose memory usage is above 85%.",
+    "folder": "paper_benchmark/nu/R/bn_task_19",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R",
+    "id": "bn_task_20",
+    "title": "structured",
+    "description": "From configs.json, list the service name and instance count of every service running at least 2 instances, as 'service count' pairs.",
+    "folder": "paper_benchmark/nu/R/bn_task_20",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R",
+    "id": "bn_task_21",
+    "title": "structured",
+    "description": "From configs.json, list the service name and port of every service exposed on a port above 3000, as 'service port' pairs.",
+    "folder": "paper_benchmark/nu/R/bn_task_21",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R",
+    "id": "bn_task_22",
+    "title": "variables",
+    "description": "Set a variable holding the customer name Bob, then print the line 'Top customer: Bob' using that variable.",
+    "folder": "paper_benchmark/nu/R/bn_task_22",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R",
+    "id": "bn_task_23",
+    "title": "variables",
+    "description": "Count the pending orders in orders.tsv with a command substitution, store it in a variable, then print 'Pending: N' where N is the count.",
+    "folder": "paper_benchmark/nu/R/bn_task_23",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R",
+    "id": "bn_task_24",
+    "title": "control",
+    "description": "Process a list of three files alpha.txt, beta.txt, gamma.txt by printing 'process <file>' for each.",
+    "folder": "paper_benchmark/nu/R/bn_task_24",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R",
+    "id": "bn_task_25",
+    "title": "control",
+    "description": "Set a variable status to warning, then print FAIL if it is not 'ok', otherwise print PASS.",
+    "folder": "paper_benchmark/nu/R/bn_task_25",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R/E",
+    "id": "cpl_01_archive_r",
+    "title": "cpl_01_archive_r",
+    "description": "把归档目录从 out 改成 archive（脚本里所有引用一起改），脚本其余部分保持不动。",
+    "folder": "paper_benchmark/nu/R/E/cpl_01_archive_r",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R/E",
+    "id": "cpl_01_archive_e",
+    "title": "cpl_01_archive_e",
+    "description": "统计改成按订单状态（status）分组，输出的列名也跟着改成 status，其余部分保持不动。",
+    "folder": "paper_benchmark/nu/R/E/cpl_01_archive_e",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R/E",
+    "id": "cpl_02_pending_r",
+    "title": "cpl_02_pending_r",
+    "description": "统计的订单状态从 pending 改成 delivered，打印出来的标签也一起改成 Delivered，其余部分保持不动。",
+    "folder": "paper_benchmark/nu/R/E/cpl_02_pending_r",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R/E",
+    "id": "cpl_02_pending_e",
+    "title": "cpl_02_pending_e",
+    "description": "把每个状态的总金额改成平均金额，输出的列名也从 total 改成 avg，其余部分保持不动。",
+    "folder": "paper_benchmark/nu/R/E/cpl_02_pending_e",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R/E",
+    "id": "cpl_03_electronics_r",
+    "title": "cpl_03_electronics_r",
+    "description": "把统计的类别从 Electronics 改成 Home，其余部分保持不动。",
+    "folder": "paper_benchmark/nu/R/E/cpl_03_electronics_r",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R/E",
+    "id": "cpl_03_electronics_e",
+    "title": "cpl_03_electronics_e",
+    "description": "每个客户的消费合计只统计金额大于 100 的订单，其余部分保持不动。",
+    "folder": "paper_benchmark/nu/R/E/cpl_03_electronics_e",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R/E",
+    "id": "cpl_04_perstatus_r",
+    "title": "cpl_04_perstatus_r",
+    "description": "统计的分组字段从 status 改成 category，其余部分保持不动。",
+    "folder": "paper_benchmark/nu/R/E/cpl_04_perstatus_r",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R/E",
+    "id": "cpl_04_perstatus_e",
+    "title": "cpl_04_perstatus_e",
+    "description": "把结果里的 customers 字段换成 statuses，值改成去重后的订单状态数，其余部分保持不动。",
+    "folder": "paper_benchmark/nu/R/E/cpl_04_perstatus_e",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R/E",
+    "id": "cpl_05_revenue_r",
+    "title": "cpl_05_revenue_r",
+    "description": "脚本会打印一份每个类别的汇总，每行形如 `<金额> <类别>`（金额在前、类别在后）。把这里的金额合计改成该类别下的订单条数（输出变成 `<条数> <类别>`），其余部分保持不动。",
+    "folder": "paper_benchmark/nu/R/E/cpl_05_revenue_r",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R/E",
+    "id": "cpl_05_revenue_e",
+    "title": "cpl_05_revenue_e",
+    "description": "每个类别除了订单数和金额合计，再加一列 avg 表示该类别订单金额的平均值，其余部分保持不动。",
+    "folder": "paper_benchmark/nu/R/E/cpl_05_revenue_e",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R/E",
+    "id": "cpl_06_get_r",
+    "title": "cpl_06_get_r",
+    "description": "统计的关键词从 GET 改成 POST，其余部分保持不动。",
+    "folder": "paper_benchmark/nu/R/E/cpl_06_get_r",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R/E",
+    "id": "cpl_06_get_e",
+    "title": "cpl_06_get_e",
+    "description": "最终结果改成 raw/access.log 前 8 个字节的字节缓冲区，其余部分保持不动。",
+    "folder": "paper_benchmark/nu/R/E/cpl_06_get_e",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R/E",
+    "id": "cpl_07_statuscodes_r",
+    "title": "cpl_07_statuscodes_r",
+    "description": "把筛选条件从 5xx 改成 4xx 及以上（也就是状态码 >= 400），其余部分保持不动。",
+    "folder": "paper_benchmark/nu/R/E/cpl_07_statuscodes_r",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R/E",
+    "id": "cpl_07_statuscodes_e",
+    "title": "cpl_07_statuscodes_e",
+    "description": "最终结果改成 raw/access.log 的字节缓冲区，范围是下标 0 到下标 31（含两端），其余部分保持不动。",
+    "folder": "paper_benchmark/nu/R/E/cpl_07_statuscodes_e",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R/E",
+    "id": "cpl_08_instances_r",
+    "title": "cpl_08_instances_r",
+    "description": "实例数门槛从至少 2 个改成至少 3 个，其余部分保持不动。",
+    "folder": "paper_benchmark/nu/R/E/cpl_08_instances_r",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R/E",
+    "id": "cpl_08_instances_e",
+    "title": "cpl_08_instances_e",
+    "description": "改成找 service 为 worker 的那一项，最终结果指向它的 instances 字段，其余部分保持不动。",
+    "folder": "paper_benchmark/nu/R/E/cpl_08_instances_e",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R/E",
+    "id": "cpl_09_cpuload_r",
+    "title": "cpl_09_cpuload_r",
+    "description": "输出只保留前 3 条（原来是前 5 条），其余部分保持不动。",
+    "folder": "paper_benchmark/nu/R/E/cpl_09_cpuload_r",
+    "target": "target.nu"
+  },
+  {
+    "pair": "Bash / Nushell (experimental)",
+    "group": "R/E",
+    "id": "cpl_09_cpuload_e",
+    "title": "cpl_09_cpuload_e",
+    "description": "改成找 host 为 db-02 的那一项，最终结果指向它的 disk 字段，其余部分保持不动。",
+    "folder": "paper_benchmark/nu/R/E/cpl_09_cpuload_e",
+    "target": "target.nu"
+  }
+]

@@ -1,0 +1,58 @@
+.verify/
+.gui-help-dist/
+.mcp-demo-dist/
+.mcp-demo-verify/
+demo_runs/
+dist/
+.rosetta/
+**/__pycache__/
+*.pyc
+*.egg-info/
+build/
+
+# Transient pip build/install directories can contain machine-local file URIs.
+pip-build-env-*/
+pip-build-tracker-*/
+pip-ephem-wheel-cache-*/
+pip-install-*/
+pip-unpack-*/
+
+# Local engineering evidence contains machine-specific paths and run logs.
+engineering_validation/
+MCP_DEMO_FIXES.md
+
+# Scratch directories created by fault-injection and regression tests.
+rosetta-regress-*/
+p2-*/
+.release-stage-preview/
+
+# Local-only test and validation artifacts; do not publish machine-specific logs.
+/.codex_*/
+/.codex_*.log
+/.cellbreak_probe.*
+/.linebreak_probe.*
+/.longtable_*
+/tmp????????/
+/bits-*.ico
+/test_localsystem.txt
+/handoff.md
+_clean_install_audit/
+
+/.replay/
+/evaluation/experiments/*/runs/
+/evaluation/experiments/*/manifest*.json
+/evaluation/experiments/*/results*.json
+/paper/*.aux
+/paper/*.bcf
+/paper/*.log
+/paper/*.bbl
+/paper/*.blg
+/paper/*.out
+/paper/*.run.xml
+
+# Upstream data restored locally
+*.db
+*.sqlite
+spider*.zip
+spider_raw/
+spider_data/

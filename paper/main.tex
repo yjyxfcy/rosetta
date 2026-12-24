@@ -1,0 +1,889 @@
+\documentclass[acmsmall, screen, review, anonymous, natbib=false]{acmart}
+\RequirePackage[
+  datamodel=acmdatamodel,
+  style=acmnumeric,
+  ]{biblatex}
+\addbibresource{references.bib}
+
+\usepackage{multirow}
+
+\acmConference[FSE '27]{ACM International Conference on the Foundations of Software Engineering}{July 12--16, 2027}{Shenzhen, China}
+
+\begin{document}
+
+\title[A Rosetta Compatibility Layer Between Agents and Tools]{AI Agents Need Not Learn Every Tool:\\ A Rosetta Compatibility Layer Between Agents and Tools}
+
+\begin{abstract}
+Agents routinely encounter \emph{unfamiliar software} whose syntax and conventions they cannot reliably use. A new tool may postdate the model's training, or examples of its use may be private.
+The resulting knowledge gap takes two forms. An agent may lack the procedure or domain knowledge needed to solve a task, a \emph{procedure learning problem}, or it may know how to solve the task but lack the notation needed to express the solution, a \emph{tool representation adaptation problem}.
+In the latter case, a change of representation can lower pass rates or increase token use even with model-side assistance. We call this persistent gap the \emph{Agent--Tool Compatibility Crisis}.
+We propose the \emph{Rosetta Compatibility Layer}, which gives the agent a \emph{shadow view} in a familiar tool. Rosetta translates supported constructs deterministically and carries explicitly marked target-native (TN) content verbatim into the delivered artifact.
+We evaluate four tool pairs and three models. On tasks requiring no TN content, pass rates averaged over the twelve tool--model combinations were 89.2\% for direct writing in the familiar tool, 47.8\% for direct writing in the unfamiliar tool, and 86.8\% for Rosetta.
+The median ratio of Rosetta's token use to that of direct writing in the familiar tool was $1.0\times$.
+Guides, reusable skills, and retries sometimes closed the gap, but their effectiveness varied across settings.
+Across the twelve settings, restating or checking syntax accounted for 17--46\% of characters in private reasoning traces with guides or reusable skills and 6--27\% with Rosetta.
+In eleven of twelve settings, retry used $1.7$--$5.9\times$ as many tokens as Rosetta.
+\end{abstract}
+
+\begin{CCSXML}
+ <ccs2012>
+ <concept>
+ <concept_id>10011007.10010940.10011003.10010117</concept_id>
+ <concept_desc>Software and its engineering~Interoperability</concept_desc>
+ <concept_significance>300</concept_significance>
+ </concept>
+ <concept>
+ <concept_id>10011007.10010940.10011003.10011687</concept_id>
+ <concept_desc>Software and its engineering~Software usability</concept_desc>
+ <concept_significance>500</concept_significance>
+ </concept>
+ <concept>
+ <concept_id>10011007.10011006.10011041.10011048</concept_id>
+ <concept_desc>Software and its engineering~Runtime environments</concept_desc>
+ <concept_significance>100</concept_significance>
+ </concept>
+ </ccs2012>
+\end{CCSXML}
+
+\ccsdesc[300]{Software and its engineering~Interoperability}
+\ccsdesc[500]{Software and its engineering~Software usability}
+\ccsdesc[100]{Software and its engineering~Runtime environments}
+
+\keywords{AI Agents, Tool Representation Adaptation, Compatibility Layers, Cross-Tool Translation}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+The knowledge of large language models (LLMs) is largely fixed at the end of training~\cite{bender2021dangers,mccoy2023ember,liu2026raglearning}, whereas the software an agent must use keeps changing.
+We study this issue in an \emph{agent} setting, where an LLM completes multi-step tasks by interacting with external software.
+For example, an agent may read source files, edit code, invoke a compiler, and use error messages to revise the result iteratively until it runs or compiles successfully.
+We call software \emph{unfamiliar} to a particular model when the model cannot reliably use its syntax and conventions.
+A language may have been released after the model was trained, or a library may be used only within an organization whose code is absent from public training corpora.
+Prior work has noted related tendencies, such as programming assistants' preference for mainstream languages~\cite{gu2026matthew}.
+Throughout this paper, we use \emph{tool} to cover languages, toolchains, command-line interfaces (CLIs) and libraries.
+
+Encountering unfamiliar software is unavoidable rather than exceptional.
+As software evolves, users introduce agents to new tasks and also adopt new tools for tasks they have performed for years.
+To determine where adaptation should live, we separate this unfamiliarity into two cases.
+Where the agent lacks the operational procedure or domain knowledge needed to solve a task, it faces a \emph{procedure learning problem}.
+Where the agent can already perform the task and only lacks the syntax and conventions of the representation the tool expects, it faces a \emph{tool representation adaptation problem}.
+The task remains the same. What changes is how a correct solution must be written down.
+Figure~\ref{fig:latex-typst-mismatch} illustrates this second problem.
+An agent can write the formula $E=mc^2$ correctly in \LaTeX{}~\cite{latexproject} and still fail to compile the same formula in Typst~\cite{typst2023}.
+The adjacent letters that \LaTeX{} reads as an implicit product become a single identifier, \texttt{mc}, in Typst. Unless that identifier is defined, compilation fails.
+Separating the factors restores the intended product without changing the equation.
+An agent familiar with Structured Query Language (SQL)~\cite{iso9075} may face a similar mismatch when encountering Pipelined Relational Query Language (PRQL)~\cite{prql}.
+
+\begin{figure}
+ \centering
+ \includegraphics[width=0.92\textwidth,alt={Two side-by-side panels show the same task, writing a short physics note whose inline formulas are E equals m times c squared and F equals m times a, and the result in each tool.
+    In the left panel, bare Typst reads the adjacent letters in each inline formula as the single unknown variables mc and ma, so compilation fails with unknown-variable errors.
+    In the right panel, bare LaTeX reads the same adjacent letters as an implicit product and compiles cleanly.
+   }]{latex_typst_formula_mismatch.pdf}
+ \caption{The same compact formulas compile in LaTeX but fail in Typst.}
+ \Description{}% 描述由 alt= 承载（ACM tagged 构建）
+ \label{fig:latex-typst-mismatch}
+\end{figure}
+
+Model-side approaches supply additional context at generation time through retrieval-augmented generation (RAG)~\cite{liu2026raglearning}, provide reusable skills distilled from documentation or interaction~\cite{wang2024voyager,yan2026openskill,yang2026skillmaster}, or update the model through further training or fine-tuning.
+These approaches can supply missing domain knowledge or teach an agent the steps of a new procedure.
+When the agent already knows the procedure, a guide can explain an unfamiliar convention, but the agent must still apply it at each occurrence.
+A small syntax error can lead to another round of diagnosis and revision. Even when the solution ultimately passes, the agent may have spent substantial effort restating and checking the syntax.
+In our experiments, agents given guides or reusable skills devoted a substantial share of their reasoning to these checks. Retrying with tool feedback sometimes restored completion rates at a higher token cost.
+We use \emph{Agent--Tool Compatibility Crisis} to describe cases in which a change of representation continues to reduce completion rates or increase token use despite model-side assistance.
+
+The distinction between the two problems suggests a division of labor.
+When an agent lacks a procedure, translating its output cannot supply the missing steps. Model-side learning or guidance can help it acquire them.
+When the agent already knows the procedure and the two representations have a reliable mapping, software can apply that mapping each time the agent reads or writes.
+For example, a translator can consistently separate the factors in a product instead of asking the agent to recall the spacing rule for every formula.
+The two forms of adaptation can be combined in one workflow. An agent can retrieve a procedure for a new task and use a familiar notation to express the solution.
+We therefore ask how software-side adaptation can mitigate familiarity gaps between tool representations.
+
+To study this form of software-side adaptation, we consider an explicit \emph{familiar--unfamiliar tool setting}.
+The user requires a source artifact in a target tool that is unfamiliar to the agent.
+The agent can already use the familiar tool proficiently, but lacks sufficient familiarity with the syntax and conventions of the target tool.
+We assume that the familiar tool can express at least a subset of the functionality required for the task and that this subset admits a well-defined semantic mapping with verifiable acceptance criteria.
+We call the requirements covered by this mapping the \emph{convertible subset}.
+A task's requirements are typically a mixture: some belong to that subset, and others ask for content that only the target tool's own representation can provide.
+We call the latter \emph{target-native (TN) requirements}.
+A task that contains at least one such requirement is \emph{TN-requiring}, and the spans of delivered source that carry target-native content are \emph{target-native (TN) regions}.
+Under this setting, we propose the \emph{Rosetta Compatibility Layer}, which handles tool differences from the software side.
+Its basic idea is to present the same source in two representations.
+The user continues to work in the target tool, while the agent edits a \emph{shadow view} of the same source in a familiar notation, as shown in Figure~\ref{fig:rosetta-workflow}.
+
+For supported constructs, the layer translates what the agent writes in the familiar representation into the target representation.
+Where reverse translation is supported, the layer also projects the existing target file into the familiar representation. The agent can then read the file, revise a fragment, and inspect the updated view when it reopens the file, including changes made by the user between edits.
+For a requirement that asks for target-native content, the agent writes target-language source directly inside an explicitly marked \emph{target-native region}.
+The layer records the marked text, transports it verbatim, and translates the content around it.
+A single task can use both paths. For example, an agent can write the equations of a document in \LaTeX{} while preserving a Typst-specific style rule in a marked region.
+This allows the agent to reason in a familiar notation while retaining access to the target tool's native expressiveness.
+
+Users who adopt a new tool often have existing artifacts in an incumbent tool's representation, creating a demand for compatibility with that installed base~\cite{farrell1986installed}.
+Software ecosystems already contain a broad class of conversion facilities maintained for interoperability and migration, such as pandoc~\cite{pandoc} and Tylax~\cite{tylax} for translating between LaTeX and Typst, sv2v~\cite{sv2v} for lowering SystemVerilog (SV) to Verilog, and prqlc~\cite{prql}, which itself compiles PRQL to SQL.
+In three of the four pairs we study, the conversion facility predates this work. For Bash and Nushell, we implemented a restricted converter on top of an existing parser.
+Rosetta connects these translation paths to the agent's read--write loop, so that facilities built to connect tools to one another can also connect tools to agents.
+
+As models and tools continue to update, a tool unfamiliar today may become familiar to future models, while new unfamiliar tools will still appear.
+A mapping implemented in software can serve successive models without retraining each one to perform the conversion.
+Each new pair requires its own mapping and validation. What carries over from one pair to the next is the way the layer presents a shadow view, accepts edits, and delivers the target artifact.
+The same dual-view interface and endpoint workflow can attach to different conversion backends, making the layer reusable adaptation infrastructure as software ecosystems evolve.
+
+We study four tool pairs spanning academic typesetting (LaTeX$\leftrightarrow$\allowbreak Typst), data queries (SQL$\to$\allowbreak PRQL), hardware description (Verilog$\leftrightarrow$\allowbreak SystemVerilog), and shell scripts (Bash$\leftrightarrow$\allowbreak Nushell).
+Our main contributions are as follows:
+\begin{enumerate}
+ \item \emph{Formulating the Agent--Tool Compatibility Crisis.} We distinguish \emph{procedure learning problems} from \emph{tool representation adaptation problems} and explain when a change in representation can be handled by software.
+ \item \emph{Characterizing familiarity gaps.} Across four tool pairs selected for observable familiarity gaps and feasible mappings, we measure how changing the required representation affects task completion and examine how much reasoning agents devote to restating and checking syntax.
+ \item \emph{Proposing the Rosetta Compatibility Layer.} We instantiate the idea of making software adapt to the agent through dual views, deterministic translation at read and write endpoints, and explicit pass-through. These mechanisms allow translated and target-native content to coexist in one artifact.
+ \item \emph{Providing cross-domain and cross-model empirical evidence.} Across four tool pairs and three models, Rosetta achieves a macro-averaged pass rate of 86.8\% on tasks requiring no TN content, compared with 47.8\% for direct unfamiliar-tool writing and 89.2\% for familiar-tool writing. The median Rosetta/familiar token ratio is $1.0\times$ (range $0.6$--$1.8\times$; Section~\ref{sec:rq2}). We also evaluate completion and local editing when tasks require target-native constructs.
+\end{enumerate}
+
+
+\section{Related Work}\label{sec:related}
+
+\subsection{Tool Use by LLM Agents}
+
+Research on tool use studies how agents select external capabilities and organize multiple calls into action sequences that complete a task.
+ReAct~\cite{yao2022react} alternates reasoning and actions so that a model can adjust subsequent steps based on tool outputs; Toolformer~\cite{schick2024toolformer} uses self-supervised training to learn when and how to make application programming interface (API) calls.
+For a larger set of available tools, ToolLLM~\cite{qin2024toolllm} constructs large-scale API-call data and call paths to train models on single and multi-tool tasks.
+These works enable agents to invoke tools during task execution, focusing on call timing, arguments, and action planning.
+
+Tool-use capabilities also accumulate through long-term interaction.
+Voyager~\cite{wang2024voyager} stores acquired operational experience as skills that are retrieved and reused in later tasks.
+Such work mostly studies how agents acquire and organize tool capabilities.
+We ask a further question: when an agent already knows how to complete a task, how can that capability be applied to an artifact the user requests in the syntax and conventions of an unfamiliar tool?
+
+\subsection{Model-Side Adaptation}
+
+Prior methods supplement a model's knowledge of unfamiliar languages and tools through training data or context.
+Kandpal et al.~\cite{kandpal2023longtail} find that model performance declines as relevant knowledge becomes less frequent.
+For low-resource programming languages, MultiPL-T~\cite{cassano2024knowledge} converts high-resource language code into tested training data for fine-tuning, while Retrieval-Augmented Retrieval (RAR)~\cite{dutta2024rar} retrieves examples and documentation needed at generation time.
+For evolving tasks, OpenSkill~\cite{yan2026openskill} and SkillMaster~\cite{yang2026skillmaster} further enable agents to create, revise, and select reusable skills.
+These approaches change model parameters or provide additional information so that the model can directly handle the target representation.
+
+Another line of work uses feedback after generation for further revision.
+Reflexion~\cite{shinn2024reflexion} turns outcome feedback into verbal reflection, while Self-Debug~\cite{chen2024selfdebug} lets a model inspect and repair its generated programs.
+When the task procedure is already known and the main gap is knowledge of the target-tool representation, the compatibility layer handles this part of adaptation through deterministic conversion and can be used alongside model-side adaptation.
+In this paper, the model-side adaptation conditions we evaluate are the guide, the skill, and retry.
+
+\subsection{Program Translation and Software Interoperability}
+
+Software that participates in collaboration carries implicit assumptions about control flow, data representation, and timing, and direct composition often mismatches.
+Garlan et al.~\cite{garlan1995architectural} characterize this class of integration difficulty as architectural mismatch and propose using connectors to absorb component differences.
+Parnas's information-hiding principle~\cite{parnas1972criteria} treats stable interfaces as the collaboration surface, allowing implementation details to evolve independently.
+
+Interoperability also requires one implementation or representation to substitute for another without changing observable behavior.
+Liskov and Wing~\cite{liskov1994behavioral} formalize this requirement as behavioral subtyping: a subtype should preserve the observable behavior of the type it substitutes for.
+Fowler~\cite{fowler1999refactoring} systematizes behavior-preserving code transformations, showing that software can adjust its internal structure without changing external behavior.
+
+The continuous evolution of software makes this need for interoperability persistent.
+Lehman~\cite{lehman1980programs} points out that software in use must be modified as its environment changes, and a new tool's value depends on its compatibility with the installed base of existing artifacts~\cite{farrell1986installed}.
+In concrete tool ecosystems, this has produced many translation and conversion facilities, such as pandoc, Tylax, sv2v, and prqlc.
+These facilities solve interoperability between software systems; we instead reuse their existing paths and connect them into the agent's read--write loop, thereby adapting software to the agent (Section~\ref{sec:rosetta}).
+
+\section{Rosetta Compatibility Layer}\label{sec:rosetta}
+
+This section defines the compatibility layer's workflow setting and system design.
+The layer reuses the deterministic conversions that already exist between tools and connects conversion, delivery requirements, and failure handling to the agent's read--write boundary.
+
+\subsection{Agent--Tool Compatibility}\label{sec:setting}
+
+In the familiar--unfamiliar tool setting of Section~\ref{sec:intro}, the familiar tool $Y$ expresses the task functionality covered by the adapter's conversion rules, and the target tool $X$ may also require constructs outside them.
+The agent works in $Y$ for the supported content, and the layer delivers the result as $X$.
+Content that the projection cannot translate is rejected unless a marked TN region covers it, and marked TN regions enter the shadow view unchanged.
+
+\subsection{Dual Views: Target File and Shadow View}\label{sec:dual-view}
+
+The core of the compatibility layer is the \emph{dual view}: the same task content has representations in the target tool $X$ and the familiar tool $Y$.
+The $X$ file retained and validated by the human is the \emph{target file}; the $Y$ working copy generated from it for agent reads and writes is the \emph{shadow view}.
+The distinction between source data and editable views appears in classic work on view updates~\cite{foster2005lenses}.
+We do not assume that arbitrary constructs can be round-tripped losslessly; out-of-scope content is handled as described in Section~\ref{sec:passthrough}.
+The \emph{projection} function $new\_to\_old:X\to Y$ generates the shadow view, in which the agent works in $Y$.
+The \emph{delivery} function $old\_to\_new:Y\to X$ translates the edited content back to $X$ for human and machine validation (Figure~\ref{fig:rosetta-workflow}).
+
+Translation is triggered on demand through the compatibility layer's read--write interface, without modifying the model or the target-tool runtime.
+For an existing target file, the layer therefore projects, accepts edits, delivers, previews, and commits the target file; reopening it starts the next round.
+
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=0.96\textwidth,alt={A flow diagram of Rosetta's read-write loop.
+    On the left, a human reads and writes the target file in tool X.
+    On the right, an agent reads and edits a shadow view of the same file in familiar tool Y.
+    Between them, the upper projection path translates supported X content into Y and carries marked target-native regions into the shadow view unchanged, and the lower delivery path translates the edited Y content back into X and restores the target-native text.
+    Rosetta previews and commits the result, and reopening the updated target file starts the next round.
+    Blue marks content that is translated; red marks target-native regions carried verbatim.
+   }]{rosetta_read_write_workflow.pdf}
+ \caption{Rosetta's read--write loop with TN regions.}
+ \Description{}% 描述由 alt= 承载（ACM tagged 构建）
+ \label{fig:rosetta-workflow}
+\end{figure}
+
+\subsection{Deterministic Translation at Read/Write Endpoints}
+
+Each tool pair is implemented by a set of \emph{deterministic translation functions} subject to two constraints.
+First, with a fixed conversion backend and configuration, the same input should produce the same output, and conversion must not invoke any model.
+Second, when exact translation is unavailable, the layer must explicitly reject the input rather than deliver a semantically distorted artifact.
+Section~\ref{sec:passthrough} develops this rejection requirement through pass-through and failure handling.
+
+The same functions can be called at the read--write boundaries of a single task or repeatedly during incremental editing: after each delivery, the layer generates the next $Y$ view from the updated $X$ file.
+
+When only new content needs to be delivered, the layer translates $Y$ into $X$.
+When an existing $X$ file must be read, the layer first projects it into $Y$ and then translates the edited view back into $X$.
+The former uses only the delivery direction; the latter uses both, and each direction requires explicit conversion rules.
+Adding a tool pair also requires defining its \emph{conversion scope}: the constructs the adapter can translate deterministically and those it must reject or carry in TN regions.
+Each pair also needs machine-checkable delivery criteria.
+Applicability depends on converter maturity and on the semantic distance between the two tools; the interface does not imply lossless interchange between arbitrary tool pairs.
+Because a TN requirement is delivered through pass-through, whether the layer can carry it is a property of the adapter behind each pair.
+The read side is bounded in the same way: the projection must cover every construct that the agent may need to read and modify.
+
+Conversion and pass-through logic are packaged independently of evaluation code and exposed through a Model Context Protocol (MCP) service and a native DeepSeek Harness plugin.
+The plugin invokes the package through a local subprocess and provides tools for opening files, reading and writing shadow views, previewing, and committing deliveries.
+The current DeepSeek Harness host API does not support transparent read interception: agents explicitly invoke plugin tools to obtain shadow views.
+During an active session, the plugin blocks the host's native write and edit tools from directly modifying protected target files.
+The activity monitor, a graphical user interface (GUI), displays tool-call statuses and dual-view snapshots for each step (Figure~\ref{fig:harness-activity-monitor}).
+
+\begin{figure}
+ \centering
+ \includegraphics[width=\textwidth,alt={Screenshot of Rosetta's activity monitor in the DeepSeek Harness plugin.
+    The workspace is split into two code panes: the left pane shows the Typst target artifact prepared for delivery, and the right pane shows the agent's edited LaTeX shadow view.
+    Green-highlighted blocks mark content carried through without translation.
+    A timeline below the panes lists the agent's edit, preview, and commit steps, with a preview step selected so that the target and shadow views can be inspected together before delivery.
+   }]{rosetta_harness_activity_monitor.png}
+ \caption{Rosetta's activity monitor in the DeepSeek Harness plugin.}
+ \Description{}% 描述由 alt= 承载（ACM tagged 构建）
+ \label{fig:harness-activity-monitor}
+\end{figure}
+
+\subsection{Pass-Through and Conversion Scope}\label{sec:passthrough}
+
+Real tasks include constructs that the familiar language cannot express, such as styles, types, or runtime facilities unique to the target tool.
+A translator cannot represent these constructs in the familiar language, yet the compatibility layer must still allow the agent's intent to be expressed.
+The layer provides \emph{pass-through}: the agent places such constructs between paired markers, and the delivery pipeline extracts the block before translation, leaving a \emph{placeholder token} at its position.
+After translation, the pipeline restores the original text at the placeholder.
+The marked text bypasses the translator and becomes part of the deliverable verbatim, while unmarked content undergoes deterministic translation.
+A requirement can thus contain both convertible content and target-native content.
+
+TN regions carry target-language source code that participates in compilation or execution, rather than ordinary comments.
+Paired declarative \texttt{@}\textit{TOOL}\texttt{-PASSTHROUGH} markers define their boundaries.
+Comment prefixes allow unfamiliar source code to be carried temporarily inside a familiar-language file; delivery removes these prefixes, preserves the marked text, and translates the unmarked content.
+
+Each adapter encodes its conversion scope through explicit rules or parsing logic.
+Anything the layer cannot translate reliably must be rejected explicitly rather than silently translated or downgraded into an artifact whose semantics may change; this covers undeclared out-of-scope constructs, malformed pass-through boundaries, and placeholder collisions alike.
+Scope varies by tool pair: some target tools can directly execute the other tool's artifacts, eliminating translation on the execution path; where delivery still requires target-tool source code, the layer must provide the corresponding generation direction.
+When a conversion path does include a lossy fallback, the layer must disclose it and distinguish unsupported input from information loss, so that callers can revise the input or use pass-through.
+
+\section{Experimental Methodology}\label{sec:method}
+
+\subsection{Research Questions and Task Sets}\label{sec:rq}
+
+We organize the experiments around three research questions (RQs).
+The evaluation uses two task sets, constructed from the requirement types defined in Section~\ref{sec:intro}.
+The non-TN-requiring set is deliberately restricted to requirements that the convertible subset covers, so translation alone yields a correct artifact.
+The \emph{TN-requiring} set places no such restriction, so its requirements mix the two kinds of content: the layer translates the convertible part and carries the TN part through as a marked TN region.
+
+\begin{description}
+ \item[RQ1 (Final-artifact pass rate).] How many final artifacts produced under Rosetta fully pass on non-TN-requiring and on TN-requiring tasks, and how do these rates compare with the familiar, bare, and model-side conditions applicable to each task set?
+ \item[RQ2 (Cost and overhead).] How does syntax-related reasoning vary across conditions, and how many tokens does each condition consume in each task set?
+       We also report the delivery latency the layer adds and the implementation effort it requires.
+ \item[RQ3 (Completion and local editing in TN-requiring tasks).] In TN-requiring tasks, can the agent complete an artifact whose requirements mix convertible and target-native content, and can it make a requested local edit while satisfying the artifact's behavioral checks?
+\end{description}
+
+For RQ2, we examine syntax-related reasoning first, then token cost and the layer's overhead.
+We code private-reasoning traces from the guide, skill, and Rosetta conditions character by character, assigning each character to syntax restatement, task content, action, or other.
+We then compare the share of characters assigned to syntax restatement across tool pairs.
+Token cost is the sum of input and output tokens over the unique messages of a run, deduplicated by message ID; cache-read and cache-creation counts are recorded separately.
+These counts cover agent tokens: layer-side translation, compilation, and checks consume no model tokens.
+We compare token use across conditions on non-TN-requiring tasks and report mean tokens per run on TN-requiring tasks, where the familiar condition is inapplicable.
+The layer's overhead is reported separately: we time translation, compilation, and checks per delivered artifact, and we characterize implementation effort as the parts of each adapter that required custom code rather than a reused facility (Section~\ref{sec:backends}).
+
+Both sets use the same layer, interface, marking convention, and delivery pipeline.
+The non-TN-requiring set is the restricted one, which enables six-condition comparisons across four pairs for RQ1--RQ2.
+The TN-requiring set, in which TN requirements occur by default and the familiar condition is inapplicable, covers three pairs and five conditions for RQ1--RQ3.
+The sets are distinct, not two arms on the same tasks.
+Tasks cover completion, execution, or local modification, and we grade the final artifact.
+We call the target-structure requirements encoded in advance for each task \emph{delivery constraints}.
+
+Table~\ref{tab:conds} lists the six conditions and the information supplied in each.
+We use \emph{model-side adaptation conditions} for the three conditions that adapt the model's inputs or iterations rather than the software side: guide, skill, and retry.
+Under Rosetta, the agent works in a $Y$ shadow view, and grading is applied after the layer converts the artifact into $X$.
+
+\begin{table}
+ \centering
+ \footnotesize
+ \setlength{\tabcolsep}{4pt}
+ \caption{Six conditions and the information supplied to the agent.
+  The conditions are grouped into familiar and unfamiliar.
+  Familiar is the reference condition in $Y$; the unfamiliar block covers methods that work in $X$, whereas Rosetta works in a familiar shadow view that is delivered as $X$.
+  In the guide condition the agent receives the target tool's guide, or a cheat sheet embedded in the prompt, together with syntax summaries for the other tool pairs.
+ }
+ \label{tab:conds}
+ \begin{tabular}{@{}llllll@{}}
+  \toprule
+  Group                       & Condition      & View         & Delivery & Adaptation                    & Extra information                   \\
+  \midrule
+  familiar                    &                & familiar $Y$ & $Y$      & None (reference)              & Task and draft                      \\
+  \cmidrule(lr){2-6}
+  \multirow{5}{*}{unfamiliar} & bare           & $X$          & $X$      & None                          & Task and draft                      \\
+                              & guide          & $X$          & $X$      & guide or cheat sheet          & target-tool guide; syntax summaries \\
+                              & retry          & $X$          & $X$      & compile loop ($\le 3$ rounds) & compile/execute errors              \\
+                              & skill          & $X$          & $X$      & skill document                & procedures and examples             \\
+                              & Rosetta (Ours) & $Y$ (shadow) & $X$      & one- or two-way conversion    & shadow view; delivery rules         \\
+  \bottomrule
+ \end{tabular}
+\end{table}
+
+\subsection{Execution and Comparison Protocol}
+
+The Rosetta condition is blinded to exclude the framing effect of knowing that translation will occur.
+Tasks run in neutral sandboxes, run keys contain no condition information, and dispatch text is scanned for forbidden terms that could reveal the condition.
+Execution agents receive only file read and write permissions.
+Quality and cost results come from this evaluation workflow; the MCP, GUI, and DeepSeek Harness plugin entry points belong to the independent system implementation, and their interaction overhead is not included in the main tables.
+
+We compare end-to-end workflows: Rosetta pairs a familiar representation with automated deterministic delivery, whereas guide, retry, and skill provide different information or feedback.
+The Rosetta--bare comparison therefore measures their combined design effects.
+Because task criteria, condition batches, and task sets differ across pairs, comparisons of pass rates and token use across pairs and conditions are directional and descriptive rather than controlled.
+Structural interface constraints in SV delivery are discussed in Section~\ref{sec:rq3}.
+
+The primary experiments use DeepSeek v4 pro and are fully replicated with Qwen3.8-Flash and GLM 5.3 Flash, with three independent repetitions per task and condition.
+\emph{Pass} means that the final artifact satisfies all machine-checkable task criteria.
+For non-TN-requiring tasks, we define gap closure (GC) as $\mathrm{GC}=(P_{\mathrm{Rosetta}}-P_{\mathrm{bare}})/(P_{\mathrm{familiar}}-P_{\mathrm{bare}})$; results are reported in Section~\ref{sec:rq1}.
+
+\subsection{Experimental Instances and Translation Backends}\label{sec:backends}
+
+The system design specifies dual views, deterministic conversion, explicit rejection, and pass-through interfaces; choosing a particular translator belongs to the experimental instantiation.
+The four experiments prioritize existing interoperability facilities, with custom code concentrated in interface adaptation, delivery constraints, and post-processing (Table~\ref{tab:backends}).
+The table names the intermediate representation (IR) and the abstract syntax tree (AST) where adapters use them.
+
+\begin{table}
+ \centering
+ \small
+ \caption{Translation backends and pass-through syntax for the four instances. $Y$ is the familiar tool and $X$ the target.
+  ``Not required'' means no conversion is needed on the runtime critical path; delivery of PRQL source still requires reverse generation.
+ }
+ \label{tab:backends}
+ \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llll@{}}
+   \toprule
+   Tool pair ($Y\leftrightarrow X$)      & Projection $new\_to\_old$          & Delivery $old\_to\_new$                   & Pass-through                   \\
+   \midrule
+   LaTeX$\leftrightarrow$Typst           & Reverse Tylax                      & Tylax $\to$ Pandoc $\to$ rule cascade     & \texttt{\% @TYPST-PASSTHROUGH} \\
+   Verilog$\leftrightarrow$SystemVerilog & sv2v lowering                      & Idiom upgrades + interface wrapping       & \texttt{// @SV-PASSTHROUGH}    \\
+   Bash$\leftrightarrow$Nushell          & Nu$\to$IR$\to$Bash reverse rewrite & Bash$\to$IR$\to$Nu two-stage rewrite      & \texttt{\# @NU-PASSTHROUGH}    \\
+   SQL$\to$PRQL                          & prqlc compilation                  & AST reverse generation + round-trip check & Not required                   \\
+   \bottomrule
+  \end{tabular}
+ }
+\end{table}
+
+LaTeX$\leftrightarrow$Typst tries Tylax, Pandoc, and a rule engine in sequence and delivers the first compilable candidate, without returning check results to the agent.
+Verilog$\leftrightarrow$SystemVerilog uses sv2v for projection and mechanical upgrades and task-specific interface wrapping for delivery.
+SQL$\to$PRQL generates PRQL through relational algebra, recompiles it with prqlc, and checks the round trip.
+Bash$\leftrightarrow$Nushell uses bashlex~\cite{bashlex} to parse an AST, rewrites through a ShellOp intermediate representation, and rejects out-of-scope constructs explicitly.
+The first three pairs reuse existing facilities; Bash$\leftrightarrow$Nushell uses a restricted custom converter.
+Its coverage results characterize this instance's boundaries rather than inherent properties of the compatibility-layer interface.
+
+\subsection{Benchmark Design}\label{sec:benchmark}
+
+Task formats and machine criteria draw on executable-artifact evaluation: SQL uses Spider-style execution consistency~\cite{yu2018spider}; electronic design automation (EDA) uses compilation and simulation (VerilogEval~\cite{liu2023verilogeval}, HWE-Bench~\cite{cui2026hwebench}); and LaTeX$\leftrightarrow$Typst draws on TeXFix-Bench~\cite{venkateshmurthy2026texfixbench}, although there compilation alone is not treated as complete success.
+SQL and Bash are graded by execution equivalence, EDA by compilation and behavior, and LaTeX by compilation and a structural checklist.
+We do not propose a general tool-use benchmark: the four pairs are chosen to test feasibility on this class of pairs, and the tasks are written or adapted around predefined coverage points rather than sampled from new tools or from ecosystem tasks.
+
+All four tool pairs have validated conversion paths, machine-verifiable delivery criteria, and observable familiar--unfamiliar gaps for these model versions.
+A task is admitted only when the reference answers on both sides agree semantically and pass their respective toolchains.
+The scorer must also distinguish complete solutions from partial artifacts missing key coverage.
+Admission of non-TN-requiring tasks neither reads agent results nor requires success under Rosetta.
+SQL uses a fixed database.
+
+The EDA group tests the layer on hardware-description tasks.
+This domain has many closed-source commercial tools, so models see relatively little of how industrial SystemVerilog idioms are actually written.
+The 26 completion tasks cover register-transfer level (RTL) basics, SystemVerilog idioms, interfaces, parameterization, and assertions.
+sv2v~\cite{sv2v} generates shadow views; Pass requires compilation and simulation-based behavioral checks.
+SQL$\to$PRQL provides a controlled comparison with shared relational-algebra semantics and a native compilation path.
+We selected and adapted 25 tasks from Spider 1.0~\cite{yu2018spider} covering single tables, joins, aggregation, nested queries, and derived expressions. We compare query results by execution.
+LaTeX$\leftrightarrow$Typst~\cite{typst2023} tests representation differences in document tools.
+The 20 completion tasks cover headings, styles, mathematics, references, footnotes, lists, imports, commands, and tables.
+Pass requires Typst compilation and a structural checklist.
+Bash$\leftrightarrow$Nushell serves as a boundary analysis.
+Because text streams and structured pipelines differ semantically, the converter supports a controlled Bash subset and explicitly rejects constructs outside it.
+Its 25 tasks cover files, filtering, sorting, fields, aggregation, JavaScript Object Notation (JSON), control flow, and variables, graded by actual execution results.
+The reverse direction is used only in the pass-through modification tasks (Section~\ref{sec:tn-tasks}).
+
+\subsection{TN-requiring Tasks}\label{sec:tn-tasks}
+
+A manually defined rule table encodes the conversion scope of Section~\ref{sec:rosetta}.
+This group tests whether a task's convertible and TN requirements can coexist under known boundaries; the rule table does not discover unknown features.
+Difficulty in this group comes from satisfying the TN requirements alongside the convertible ones.
+
+The whole-artifact completion tasks use LaTeX$\leftrightarrow$Typst and Verilog$\leftrightarrow$SystemVerilog; SQL$\to$PRQL has no TN requirement in these tasks.
+
+The planner assigns each requirement sentence either to the convertible subset or to the TN requirements using keywords and regular expressions, resolving overlaps by the longest match.
+Audits of the non-TN-requiring set found no misclassification, and they confirmed that the familiar tool can express every requirement in that set.
+The translated task material comes from non-TN-requiring tasks on which direct writing failed and Rosetta succeeded (9 LaTeX$\leftrightarrow$Typst and 7 Verilog$\leftrightarrow$SystemVerilog items); all target-native content passes compilation and effect checks.
+Assembly also checks that each TN requirement is necessary, that drafts are isolated, and that the planner's classifications are correct.
+The 18 LaTeX$\leftrightarrow$Typst and 17 Verilog$\leftrightarrow$SystemVerilog tasks run under bare, guide, retry, skill, and Rosetta, with three repetitions per model across three models.
+The Bash$\leftrightarrow$Nushell group instead tests local editing of a script containing a TN region: an agent modifies either the surrounding code or the TN region, and the delivered script is checked for the requested behavior.
+
+Each task provides a script with a TN region and one requested edit.
+Under Rosetta, the agent edits a Bash shadow view and the layer translates it back to Nushell, whereas the bare condition edits Nushell directly.
+Editing code outside the TN region should preserve its contents; editing the TN region should preserve the surrounding code.
+Nine pairs of source materials yield two tasks each, for 18 tasks: nine of them place the requested edit outside the TN region, and the other nine place it inside the region.
+All three models run bare, guide, retry, skill, and Rosetta three times per task; the familiar condition does not apply.
+Target artifacts are generated by deterministic source replacement, with checks that edits fall within the specified part.
+Reverse conversion is enabled only for tasks that round-trip losslessly and remain accessible through Rosetta; all 18 pass these checks.
+For Nushell, grading checks execution, output, file effects, and behavior on a perturbed input; it does not separately certify byte-for-byte preservation of unedited source.
+The Typst and SV checks additionally distinguish compilation and TN write-out from whole-artifact success.
+
+\section{Experimental Results}\label{sec:results}
+
+\subsection{RQ1: Final-Artifact Pass Rates}\label{sec:rq1}
+
+Table~\ref{tab:pass-overall} opens the results with aggregate pass rates for both task sets.
+The two groups are separate experiments with different designs (Section~\ref{sec:rq}), so results are read group by group.
+Each row gives one model and task group, with mean pass rates and sample SD across three repetitions.
+The familiar condition is inapplicable to TN-requiring tasks; Table~\ref{tab:re-strata} gives results by condition.
+Per-tool results appear in Tables~\ref{tab:eda-main} (Verilog$\leftrightarrow$SystemVerilog), \ref{tab:sql-main} (SQL$\to$PRQL), \ref{tab:texfix-main} (LaTeX$\leftrightarrow$Typst), and \ref{tab:nu-main} (Bash$\leftrightarrow$Nushell).
+Throughout the tables, bold marks the best value among the unfamiliar conditions, except in the token columns, where it marks the highest cost.
+
+\begin{table}
+ \centering
+ \footnotesize
+ \caption{Complete passes on the fixed task list.
+  Rates are means across three repetitions with sample SD in percentage points.
+  The w/o TN requirement group covers all four tool pairs; the With TN requirement group covers Typst, SV, and Nushell.
+  The familiar condition is inapplicable to the Total and With TN requirement rows.
+ }
+ \label{tab:pass-overall}
+ \begin{tabular}{@{}lllr@{}}
+  \toprule
+  Model                            & Task group                           & Condition      & Pass rate (higher is better) \\
+  \midrule
+  \multirow{7}{*}{DeepSeek v4 pro} & \multirow{2}{*}{Total}               & bare           & 47.9\% $\pm$ 3.2             \\
+                                   &                                      & Rosetta (Ours) & \textbf{83.7\% $\pm$ 2.2}    \\
+  \cmidrule(lr){2-4}
+                                   & \multirow{3}{*}{w/o TN requirement}  & familiar       & 88.9\% $\pm$ 2.2             \\
+                                   &                                      & bare           & 48.3\% $\pm$ 3.2             \\
+                                   &                                      & Rosetta (Ours) & \textbf{87.2\% $\pm$ 2.2}    \\
+  \cmidrule(lr){2-4}
+                                   & \multirow{2}{*}{With TN requirement} & bare           & 47.2\% $\pm$ 3.3             \\
+                                   &                                      & Rosetta (Ours) & \textbf{77.4\% $\pm$ 5.0}    \\
+  \midrule
+  \multirow{7}{*}{Qwen3.8-Flash}   & \multirow{2}{*}{Total}               & bare           & 43.0\% $\pm$ 3.1             \\
+                                   &                                      & Rosetta (Ours) & \textbf{77.2\% $\pm$ 4.1}    \\
+  \cmidrule(lr){2-4}
+                                   & \multirow{3}{*}{w/o TN requirement}  & familiar       & 90.3\% $\pm$ 1.6             \\
+                                   &                                      & bare           & 45.5\% $\pm$ 3.7             \\
+                                   &                                      & Rosetta (Ours) & \textbf{89.9\% $\pm$ 3.2}    \\
+  \cmidrule(lr){2-4}
+                                   & \multirow{2}{*}{With TN requirement} & bare           & 38.4\% $\pm$ 2.2             \\
+                                   &                                      & Rosetta (Ours) & \textbf{54.1\% $\pm$ 6.1}    \\
+  \midrule
+  \multirow{7}{*}{GLM 5.3 Flash}   & \multirow{2}{*}{Total}               & bare           & 49.4\% $\pm$ 0.8             \\
+                                   &                                      & Rosetta (Ours) & \textbf{84.3\% $\pm$ 2.5}    \\
+  \cmidrule(lr){2-4}
+                                   & \multirow{3}{*}{w/o TN requirement}  & familiar       & 89.2\% $\pm$ 2.2             \\
+                                   &                                      & bare           & 50.3\% $\pm$ 1.2             \\
+                                   &                                      & Rosetta (Ours) & \textbf{84.0\% $\pm$ 1.6}    \\
+  \cmidrule(lr){2-4}
+                                   & \multirow{2}{*}{With TN requirement} & bare           & 47.8\% $\pm$ 2.2             \\
+                                   &                                      & Rosetta (Ours) & \textbf{84.9\% $\pm$ 5.7}    \\
+  \bottomrule
+ \end{tabular}
+\end{table}
+
+Table~\ref{tab:eda-main} shows Rosetta approaching familiar Verilog on all three models.
+The retry condition's pass rate varies by model, exceeding Rosetta's for DeepSeek and GLM but using more tokens.
+The guide and skill conditions both perform below Rosetta.
+Table~\ref{tab:sql-main} shows that Pass under Rosetta approaches familiar SQL, while direct PRQL writing performs markedly worse.
+The retry condition approaches Rosetta only for DeepSeek.
+Table~\ref{tab:texfix-main} shows that the full guide raises direct Typst pass rates to near Rosetta's.
+Which of the two leads varies by model.
+The quality--cost trade-off is not fixed.
+Table~\ref{tab:nu-main} shows Rosetta approaching familiar Bash for DeepSeek and Qwen, while for GLM Rosetta and direct Nushell writing tie because of coverage gaps.
+No silent mistranslation was observed among the constructs that the converter accepts.
+The retry condition repairs compilation errors but uses more tokens and does not repair semantic errors.
+
+Taken together, Tables~\ref{tab:eda-main}, \ref{tab:sql-main}, \ref{tab:texfix-main}, and \ref{tab:nu-main} show that Rosetta closes most of the familiar--unfamiliar pass-rate gap: it closes or exceeds the gap in all but one of the 12 tool-pair--model cells.
+Averaged equally over the twelve tool--model combinations, familiar writing passes 89.2\% of the runs, bare writing 47.8\%, and Rosetta 86.8\%.
+Figure~\ref{fig:gap-closure} summarizes these results; a value of 100\% means Rosetta matches the familiar condition, and a value above 100\% means Rosetta exceeds it.
+\begin{figure}
+ \centering
+ \includegraphics[width=0.95\textwidth,alt={Grouped bar chart of gap closure in percent for four tool pairs and three models, with a dashed horizontal line at 100 percent marking complete closure of the familiar to unfamiliar gap.
+    The four groups are LaTeX to Typst, Verilog to SystemVerilog, SQL to PRQL, and Bash to Nushell, and each group has bars for DeepSeek v4 pro, Qwen3.8-Flash, and GLM 5.3 Flash.
+    Eleven of the twelve bars lie between 89 and 121 percent, from 89.2 to 120.0; the exception is GLM on Bash to Nushell, which closes none of the gap.
+   }]{gap_closure_by_tool_pair.pdf}
+ \caption{Gap closure rates by tool pair and model on non-TN-requiring tasks.
+  A value above 100\% means Rosetta exceeds the familiar condition.
+  Counts under each pair name give the task counts of the two sets it contains, in the form non-TN-requiring/total.
+ }
+ \Description{}% 描述由 alt= 承载（ACM tagged 构建）
+ \label{fig:gap-closure}
+\end{figure}
+
+\begin{table}
+ \centering
+ \caption{Six-condition Verilog$\leftrightarrow$SystemVerilog EDA results (26 tasks $\times$ 3 repetitions, $n{=}78$/condition).
+  Pass and Compile/lint are means across repetitions $\pm$ sample SD in percentage points.
+  Pass requires compilation and correct simulation behavior.
+  The separate lint gate applies to SystemVerilog outputs; familiar Verilog is compiled as part of the behavior test.
+ }
+ \label{tab:eda-main}
+ \footnotesize
+ \begin{tabular}{@{}lllccr@{}}
+  \toprule
+  Model                            & Group                       & Condition      & Pass                      & Compile/lint               & Tokens/run       \\
+  \midrule
+  \multirow{6}{*}{DeepSeek v4 pro} & familiar                    &                & 94.9\% $\pm$ 2.2          & 100.0\% $\pm$ 0.0          & 2{,}534          \\
+  \cmidrule(lr){2-6}
+                                   & \multirow{5}{*}{unfamiliar} & Rosetta (Ours) & 94.9\% $\pm$ 2.2          & \textbf{100.0\% $\pm$ 0.0} & 3{,}144          \\
+                                   &                             & bare           & 55.1\% $\pm$ 2.2          & 59.0\% $\pm$ 2.2           & 2{,}970          \\
+                                   &                             & guide          & 62.8\% $\pm$ 5.9          & 67.9\% $\pm$ 4.4           & 2{,}969          \\
+                                   &                             & retry          & \textbf{96.2\% $\pm$ 0.0} & \textbf{100.0\% $\pm$ 0.0} & \textbf{5{,}211} \\
+                                   &                             & skill          & 55.1\% $\pm$ 9.7          & 60.3\% $\pm$ 8.0           & 3{,}316          \\
+  \midrule
+  \multirow{6}{*}{Qwen3.8-Flash}   & familiar                    &                & 96.2\% $\pm$ 0.0          & 100.0\% $\pm$ 0.0          & 3{,}746          \\
+  \cmidrule(lr){2-6}
+                                   & \multirow{5}{*}{unfamiliar} & Rosetta (Ours) & \textbf{97.4\% $\pm$ 2.2} & \textbf{100.0\% $\pm$ 0.0} & 4{,}028          \\
+                                   &                             & bare           & 66.7\% $\pm$ 4.4          & 70.5\% $\pm$ 4.4           & 2{,}885          \\
+                                   &                             & guide          & 67.9\% $\pm$ 2.2          & 73.1\% $\pm$ 3.8           & 4{,}526          \\
+                                   &                             & retry          & 91.0\% $\pm$ 2.2          & 98.7\% $\pm$ 2.2           & \textbf{7{,}151} \\
+                                   &                             & skill          & 62.8\% $\pm$ 8.9          & 70.5\% $\pm$ 5.9           & 2{,}551          \\
+  \midrule
+  \multirow{6}{*}{GLM 5.3 Flash}   & familiar                    &                & 89.7\% $\pm$ 5.9          & 100.0\% $\pm$ 0.0          & 2{,}712          \\
+  \cmidrule(lr){2-6}
+                                   & \multirow{5}{*}{unfamiliar} & Rosetta (Ours) & 96.2\% $\pm$ 0.0          & \textbf{100.0\% $\pm$ 0.0} & 2{,}224          \\
+                                   &                             & bare           & 57.7\% $\pm$ 3.8          & 61.5\% $\pm$ 0.0           & 2{,}415          \\
+                                   &                             & guide          & 64.1\% $\pm$ 2.2          & 69.2\% $\pm$ 3.8           & 3{,}496          \\
+                                   &                             & retry          & \textbf{97.4\% $\pm$ 2.2} & \textbf{100.0\% $\pm$ 0.0} & \textbf{5{,}646} \\
+                                   &                             & skill          & 61.5\% $\pm$ 3.8          & 66.7\% $\pm$ 2.2           & 3{,}146          \\
+  \bottomrule
+ \end{tabular}
+\end{table}
+
+\begin{table}
+ \centering
+ \caption{Six-condition SQL$\to$PRQL results across three models (25 manually constructed tasks on a fixed database $\times$ 3 repetitions, $n{=}75$/condition).
+  Pass and Compile percentages are means across repetitions $\pm$ sample SD in percentage points.
+  Pass follows Spider-style~\cite{yu2018spider} execution consistency: equal result-value multisets and column counts.
+  Tasks are not a random sample of Spider 1.0.
+  All Rosetta (Ours) rows are blinded batches; SQL$\to$PRQL conversion succeeds (conv\_ok) in 70/75 runs for every model.
+ }
+ \label{tab:sql-main}
+ \footnotesize
+ \begin{tabular}{@{}lllccr@{}}
+  \toprule
+  Model                            & Group                       & Condition      & Pass                      & Compile                    & Tokens/run       \\
+  \midrule
+  \multirow{6}{*}{DeepSeek v4 pro} & familiar                    &                & 86.7\% $\pm$ 2.3          & 100.0\% $\pm$ 0.0          & 1{,}680          \\
+  \cmidrule(lr){2-6}
+                                   & \multirow{5}{*}{unfamiliar} & Rosetta (Ours) & \textbf{84.0\% $\pm$ 4.0} & \textbf{100.0\% $\pm$ 0.0} & 1{,}691          \\
+                                   &                             & bare           & 41.3\% $\pm$ 10.1         & 50.7\% $\pm$ 8.3           & 2{,}417          \\
+                                   &                             & guide          & 62.7\% $\pm$ 6.1          & 69.3\% $\pm$ 8.3           & 2{,}702          \\
+                                   &                             & retry          & 82.7\% $\pm$ 8.3          & \textbf{100.0\% $\pm$ 0.0} & \textbf{4{,}984} \\
+                                   &                             & skill          & 48.0\% $\pm$ 10.6         & 61.3\% $\pm$ 4.6           & 2{,}509          \\
+  \midrule
+  \multirow{6}{*}{Qwen3.8-Flash}   & familiar                    &                & 85.3\% $\pm$ 2.3          & 100.0\% $\pm$ 0.0          & 2{,}880          \\
+  \cmidrule(lr){2-6}
+                                   & \multirow{5}{*}{unfamiliar} & Rosetta (Ours) & \textbf{84.0\% $\pm$ 4.0} & \textbf{100.0\% $\pm$ 0.0} & 1{,}616          \\
+                                   &                             & bare           & 21.3\% $\pm$ 2.3          & 25.3\% $\pm$ 2.3           & 5{,}423          \\
+                                   &                             & guide          & 68.0\% $\pm$ 6.9          & 77.3\% $\pm$ 4.6           & 4{,}519          \\
+                                   &                             & retry          & 65.3\% $\pm$ 4.6          & \textbf{100.0\% $\pm$ 0.0} & \textbf{9{,}575} \\
+                                   &                             & skill          & 45.3\% $\pm$ 12.9         & 54.7\% $\pm$ 8.3           & 3{,}553          \\
+  \midrule
+  \multirow{6}{*}{GLM 5.3 Flash}   & familiar                    &                & 89.3\% $\pm$ 4.6          & 100.0\% $\pm$ 0.0          & 1{,}421          \\
+  \cmidrule(lr){2-6}
+                                   & \multirow{5}{*}{unfamiliar} & Rosetta (Ours) & \textbf{86.7\% $\pm$ 6.1} & \textbf{100.0\% $\pm$ 0.0} & 1{,}673          \\
+                                   &                             & bare           & 24.0\% $\pm$ 0.0          & 37.3\% $\pm$ 2.3           & 3{,}383          \\
+                                   &                             & guide          & 76.0\% $\pm$ 4.0          & 84.0\% $\pm$ 8.0           & 2{,}683          \\
+                                   &                             & retry          & 78.7\% $\pm$ 9.2          & \textbf{100.0\% $\pm$ 0.0} & \textbf{8{,}219} \\
+                                   &                             & skill          & 41.3\% $\pm$ 8.3          & 54.7\% $\pm$ 8.3           & 3{,}061          \\
+  \bottomrule
+ \end{tabular}
+\end{table}
+
+\begin{table}
+ \centering
+ \caption{Six-condition LaTeX$\leftrightarrow$Typst results across three models (20 tasks $\times$ 3 repetitions, $n{=}60$/condition).
+  Pass and Compile percentages are means across repetitions $\pm$ sample SD in percentage points.
+  Pass requires compilation $\wedge$ checklist $\ge 1.0$.
+  The guide condition provides a complete read-only Typst guide.
+ }
+ \label{tab:texfix-main}
+ \footnotesize
+ \begin{tabular}{@{}lllccr@{}}
+  \toprule
+  Model                            & Group                       & Condition      & Pass                      & Compile                    & Tokens/run        \\
+  \midrule
+  \multirow{6}{*}{DeepSeek v4 pro} & familiar                    &                & 80.0\% $\pm$ 10.0         & 88.3\% $\pm$ 5.8           & 2{,}555           \\
+  \cmidrule(lr){2-6}
+                                   & \multirow{5}{*}{unfamiliar} & Rosetta (Ours) & \textbf{81.7\% $\pm$ 2.9} & \textbf{96.7\% $\pm$ 2.9}  & 2{,}765           \\
+                                   &                             & bare           & 55.0\% $\pm$ 5.0          & 75.0\% $\pm$ 8.7           & 10{,}473          \\
+                                   &                             & retry          & 48.3\% $\pm$ 2.9          & 88.3\% $\pm$ 2.9           & 10{,}113          \\
+                                   &                             & skill          & 53.3\% $\pm$ 12.6         & 80.0\% $\pm$ 13.2          & 8{,}668           \\
+                                   &                             & guide          & 56.7\% $\pm$ 7.6          & 58.3\% $\pm$ 7.6           & \textbf{27{,}937} \\
+  \midrule
+  \multirow{6}{*}{Qwen3.8-Flash}   & familiar                    &                & 85.0\% $\pm$ 10.0         & 91.7\% $\pm$ 2.9           & 3{,}793           \\
+  \cmidrule(lr){2-6}
+                                   & \multirow{5}{*}{unfamiliar} & Rosetta (Ours) & \textbf{85.0\% $\pm$ 5.0} & \textbf{100.0\% $\pm$ 0.0} & 6{,}743           \\
+                                   &                             & bare           & 31.7\% $\pm$ 17.6         & 55.0\% $\pm$ 10.0          & \textbf{7{,}131}  \\
+                                   &                             & retry          & 38.3\% $\pm$ 2.9          & 73.3\% $\pm$ 7.6           & 5{,}883           \\
+                                   &                             & skill          & 61.7\% $\pm$ 14.4         & 88.3\% $\pm$ 2.9           & 6{,}179           \\
+                                   &                             & guide          & 48.3\% $\pm$ 7.6          & 48.3\% $\pm$ 7.6           & 5{,}652           \\
+  \midrule
+  \multirow{6}{*}{GLM 5.3 Flash}   & familiar                    &                & 88.3\% $\pm$ 5.8          & 100.0\% $\pm$ 0.0          & 4{,}422           \\
+  \cmidrule(lr){2-6}
+                                   & \multirow{5}{*}{unfamiliar} & Rosetta (Ours) & \textbf{85.0\% $\pm$ 5.0} & \textbf{100.0\% $\pm$ 0.0} & 4{,}422           \\
+                                   &                             & bare           & 51.7\% $\pm$ 5.8          & 86.7\% $\pm$ 10.4          & 10{,}682          \\
+                                   &                             & retry          & 63.3\% $\pm$ 2.9          & 93.3\% $\pm$ 5.8           & 10{,}229          \\
+                                   &                             & skill          & 60.0\% $\pm$ 0.0          & 90.0\% $\pm$ 5.0           & 10{,}991          \\
+                                   &                             & guide          & 48.3\% $\pm$ 2.9          & 50.0\% $\pm$ 5.0           & \textbf{11{,}089} \\
+  \bottomrule
+ \end{tabular}
+\end{table}
+
+\begin{table}
+ \centering
+ \caption{Six-condition Bash$\leftrightarrow$Nushell results (25 tasks $\times$ 3 repetitions, $n{=}75$/condition/model).
+  Pass and Compile percentages are means across repetitions $\pm$ sample SD in percentage points.
+  Pass and Compile use the same 75 runs, frozen path-guard rules, and consistent grading.
+ }
+ \label{tab:nu-main}
+ \footnotesize
+ \begin{tabular}{@{}lllccr@{}}
+  \toprule
+  Model                            & Group                       & Condition      & Pass                      & Compile                    & Tokens/run       \\
+  \midrule
+  \multirow{6}{*}{DeepSeek v4 pro} & familiar                    &                & 92.0\% $\pm$ 4.0          & 100.0\% $\pm$ 0.0          & 2{,}042          \\
+  \cmidrule(lr){2-6}
+                                   & \multirow{5}{*}{unfamiliar} & Rosetta (Ours) & \textbf{86.7\% $\pm$ 2.3} & \textbf{100.0\% $\pm$ 0.0} & 1{,}998          \\
+                                   &                             & bare           & 42.7\% $\pm$ 6.1          & 97.3\% $\pm$ 2.3           & 2{,}792          \\
+                                   &                             & guide          & 73.3\% $\pm$ 4.6          & 93.3\% $\pm$ 4.6           & 3{,}357          \\
+                                   &                             & retry          & 65.3\% $\pm$ 6.1          & \textbf{100.0\% $\pm$ 0.0} & \textbf{4{,}955} \\
+                                   &                             & skill          & 44.0\% $\pm$ 4.0          & 98.7\% $\pm$ 2.3           & 3{,}255          \\
+  \midrule
+  \multirow{6}{*}{Qwen3.8-Flash}   & familiar                    &                & 93.3\% $\pm$ 4.6          & 100.0\% $\pm$ 0.0          & 4{,}408          \\
+  \cmidrule(lr){2-6}
+                                   & \multirow{5}{*}{unfamiliar} & Rosetta (Ours) & \textbf{92.0\% $\pm$ 6.9} & \textbf{100.0\% $\pm$ 0.0} & 3{,}968          \\
+                                   &                             & bare           & 58.7\% $\pm$ 12.9         & 90.7\% $\pm$ 4.6           & 6{,}585          \\
+                                   &                             & guide          & 84.0\% $\pm$ 4.0          & 93.3\% $\pm$ 4.6           & 5{,}525          \\
+                                   &                             & retry          & 82.7\% $\pm$ 6.1          & \textbf{100.0\% $\pm$ 0.0} & \textbf{7{,}736} \\
+                                   &                             & skill          & 68.0\% $\pm$ 6.9          & 98.7\% $\pm$ 2.3           & 5{,}076          \\
+  \midrule
+  \multirow{6}{*}{GLM 5.3 Flash}   & familiar                    &                & 89.3\% $\pm$ 2.3          & 98.7\% $\pm$ 2.3           & 2{,}905          \\
+  \cmidrule(lr){2-6}
+                                   & \multirow{5}{*}{unfamiliar} & Rosetta (Ours) & 68.0\% $\pm$ 8.0          & \textbf{100.0\% $\pm$ 0.0} & 2{,}823          \\
+                                   &                             & bare           & 68.0\% $\pm$ 4.0          & \textbf{100.0\% $\pm$ 0.0} & 4{,}350          \\
+                                   &                             & guide          & \textbf{89.3\% $\pm$ 4.6} & 98.7\% $\pm$ 2.3           & 5{,}821          \\
+                                   &                             & retry          & 58.7\% $\pm$ 6.1          & \textbf{100.0\% $\pm$ 0.0} & \textbf{8{,}992} \\
+                                   &                             & skill          & 53.3\% $\pm$ 6.1          & \textbf{100.0\% $\pm$ 0.0} & 5{,}850          \\
+  \bottomrule
+ \end{tabular}
+\end{table}
+
+GLM on Bash$\leftrightarrow$Nushell is the only setting in which Rosetta does not close the gap.
+Layer failures can arise from insufficient coverage or fidelity loss.
+For GLM on Bash$\leftrightarrow$Nushell, the main loss comes from rejection outside the supported subset; no silent mistranslation was observed among behavior-correct source programs accepted by the converter.
+LaTeX$\leftrightarrow$Typst also has failures caused by lossy fallbacks.
+
+\subsection{RQ2: Cost and Overhead}\label{sec:rq2}
+
+Figure~\ref{fig:syntax-restatement} examines a potential source of token cost: reasoning spent restating or checking unfamiliar syntax.
+Rosetta has the lowest syntax-restatement share in all 12 tool-pair--model combinations.
+Across the 12 tool-pair--model cells, guide and skill devote 17--46\% of private-reasoning characters to syntax restatement (median 35\%), compared with 6--27\% for Rosetta (median 21\%); skill's share is lower than guide's in only 5/12 cells.
+This descriptive pattern is consistent with deterministic conversion reducing syntax-related reasoning, but does not establish that this reduction causes the observed token-cost differences.
+
+\begin{figure}
+ \centering
+ \includegraphics[width=0.95\textwidth,alt={Four grouped bar charts in a two-by-two grid, one per tool pair, showing the share of private-reasoning characters that an agent spends restating or checking unfamiliar syntax.
+    Each chart has three model groups; within a group the red bar is guide, the orange bar is skill, and the green bar is Rosetta.
+    Guide and skill range from 17 to 46 percent and Rosetta from 6 to 27 percent, so Rosetta is the shortest bar in all twelve tool-by-model cells.
+   }]{syntax_restating_reasoning_share.pdf}
+ \caption{Reasoning devoted to unfamiliar-tool syntax across conditions (Figure title: syntax restatement/checking as a share of private reasoning).
+ }
+ \Description{}% 描述由 alt= 承载（ACM tagged 构建）
+ \label{fig:syntax-restatement}
+\end{figure}
+
+For non-TN-requiring tasks, the median Rosetta/familiar token ratio is $1.0\times$ (range $0.6$--$1.8\times$), and Rosetta is the lowest or second-lowest of six conditions in 9 of 12 cells.
+This ratio counts agent tokens only, so the layer's own CPU work falls outside it.
+Retry is the most expensive condition: across the 12 cells it consumes $2.4\times$ Rosetta's tokens in total, and in all but one cell (Qwen on LaTeX$\leftrightarrow$Typst) the ratio is $1.7$--$5.9\times$.
+
+Table~\ref{tab:covextra-all} gives mean tokens for conditions on TN-requiring tasks; corresponding complete passes appear in Table~\ref{tab:re-strata}.
+The two tables separate quality and cost to avoid repeating Pass for the same runs.
+
+\begin{table}
+ \centering
+ \small
+ \caption{Mean tokens/run for TN-requiring tasks (input plus output, deduplicated by \texttt{message.id}).
+  The table compares Rosetta with guide, retry and skill.
+  Pass on the same tasks appears in Table~\ref{tab:re-strata}; the familiar condition is inapplicable to TN-requiring tasks.
+ }
+ \label{tab:covextra-all}
+ \begin{tabular}{@{}llrrr@{}}
+  \toprule
+  Tool pair                                              & Condition      & DeepSeek v4 pro   & Qwen3.8-Flash     & GLM 5.3 Flash     \\
+  \midrule
+  \multirow{4}{*}{LaTeX$\leftrightarrow$Typst}           & Rosetta (Ours) & 7{,}133           & 10{,}429          & 30{,}057          \\
+                                                         & guide          & 14{,}957          & 8{,}066           & \textbf{45{,}429} \\
+                                                         & retry          & \textbf{18{,}216} & \textbf{16{,}130} & 37{,}662          \\
+                                                         & skill          & 17{,}600          & 9{,}365           & 39{,}221          \\
+  \addlinespace[7pt]
+  \multirow{4}{*}{Verilog$\leftrightarrow$SystemVerilog} & Rosetta (Ours) & 3{,}507           & 6{,}981           & 13{,}087          \\
+                                                         & guide          & 2{,}861           & 3{,}197           & 11{,}427          \\
+                                                         & retry          & \textbf{7{,}558}  & \textbf{7{,}566}  & \textbf{38{,}525} \\
+                                                         & skill          & 5{,}448           & 3{,}689           & 16{,}761          \\
+  \addlinespace[7pt]
+  \multirow{4}{*}{Bash$\leftrightarrow$Nushell}          & Rosetta (Ours) & 2{,}442           & \textbf{5{,}772}  & 5{,}494           \\
+                                                         & guide          & 3{,}505           & 1{,}432           & 7{,}777           \\
+                                                         & retry          & \textbf{4{,}770}  & 2{,}183           & \textbf{10{,}162} \\
+                                                         & skill          & 2{,}637           & 2{,}436           & 5{,}361           \\
+  \bottomrule
+ \end{tabular}
+\end{table}
+
+The layer's own overhead is reported separately: translation, compilation, and checks are deterministic CPU work rather than model spend, costing approximately 0.5 seconds per delivered artifact, independent of model.
+Implementation effort for the experimental conversion adapters is concentrated in interface adaptation, delivery constraints, and post-processing.
+The custom converter is the only adapter whose backend does not predate this work (Section~\ref{sec:intro}).
+
+\subsection{RQ3: Completion and Local Editing in TN-requiring Tasks}\label{sec:rq3}
+
+RQ3 examines both whole-artifact completion and local modification in the TN-requiring set, where task requirements mix convertible content with target-native content.
+Table~\ref{tab:re-strata} reports the non-TN-requiring and the TN-requiring tasks side by side using the same columns.
+Task properties and applicable conditions are described in the methodology.
+
+\begin{table}
+ \centering
+ \footnotesize
+ \caption{Six-condition comparison of the restricted (w/o TN requirement) and unrestricted (With TN requirement) task sets.
+  Rates are means across three repetitions $\pm$ sample SD in percentage points.
+  The familiar condition is inapplicable to TN-requiring tasks because $Y$ cannot express the content their TN requirements ask for.
+  Within that group, the Typst and SV tasks are completion tasks and the Nushell tasks are modification tasks.
+ }
+ \label{tab:re-strata}
+ \scriptsize
+ \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lllrrrrrr@{}}
+   \toprule
+   Tool pair                                              & Task group                           & Model           & familiar        & bare                              & guide                             & retry                             & skill           & Rosetta (Ours)                    \\
+   \midrule
+   \multirow{3}{*}{LaTeX$\leftrightarrow$Typst}           & \multirow{3}{*}{w/o TN requirement}  & DeepSeek v4 pro & $80.0\%\pm10.0$ & $55.0\%\pm5.0$                    & $56.7\%\pm7.6$                    & $48.3\%\pm2.9$                    & $53.3\%\pm12.6$ & \textbf{\boldmath$81.7\%\pm2.9$}  \\
+                                                          &                                      & Qwen3.8-Flash   & $85.0\%\pm10.0$ & $31.7\%\pm17.6$                   & $48.3\%\pm7.6$                    & $38.3\%\pm2.9$                    & $61.7\%\pm14.4$ & \textbf{\boldmath$85.0\%\pm5.0$}  \\
+                                                          &                                      & GLM 5.3 Flash   & $88.3\%\pm5.8$  & $51.7\%\pm5.8$                    & $48.3\%\pm2.9$                    & $63.3\%\pm2.9$                    & $60.0\%\pm0.0$  & \textbf{\boldmath$85.0\%\pm5.0$}  \\
+   \cmidrule(lr){2-3}\cmidrule(lr){4-9}
+   \multirow{3}{*}{Verilog$\leftrightarrow$SystemVerilog} & \multirow{3}{*}{w/o TN requirement}  & DeepSeek v4 pro & $94.9\%\pm2.2$  & $55.1\%\pm2.2$                    & $62.8\%\pm5.9$                    & \textbf{\boldmath$96.2\%\pm0.0$}  & $55.1\%\pm9.7$  & $94.9\%\pm2.2$                    \\
+                                                          &                                      & Qwen3.8-Flash   & $96.2\%\pm0.0$  & $66.7\%\pm4.4$                    & $67.9\%\pm2.2$                    & $91.0\%\pm2.2$                    & $62.8\%\pm8.9$  & \textbf{\boldmath$97.4\%\pm2.2$}  \\
+                                                          &                                      & GLM 5.3 Flash   & $89.7\%\pm5.9$  & $57.7\%\pm3.8$                    & $64.1\%\pm2.2$                    & \textbf{\boldmath$97.4\%\pm2.2$}  & $61.5\%\pm3.8$  & $96.2\%\pm0.0$                    \\
+   \cmidrule(lr){2-3}\cmidrule(lr){4-9}
+   \multirow{3}{*}{SQL$\to$PRQL}                          & \multirow{3}{*}{w/o TN requirement}  & DeepSeek v4 pro & $86.7\%\pm2.3$  & $41.3\%\pm10.1$                   & $62.7\%\pm6.1$                    & $82.7\%\pm8.3$                    & $48.0\%\pm10.6$ & \textbf{\boldmath$84.0\%\pm4.0$}  \\
+                                                          &                                      & Qwen3.8-Flash   & $85.3\%\pm2.3$  & $21.3\%\pm2.3$                    & $68.0\%\pm6.9$                    & $65.3\%\pm4.6$                    & $45.3\%\pm12.9$ & \textbf{\boldmath$84.0\%\pm4.0$}  \\
+                                                          &                                      & GLM 5.3 Flash   & $89.3\%\pm4.6$  & $24.0\%\pm0.0$                    & $76.0\%\pm4.0$                    & $78.7\%\pm9.2$                    & $41.3\%\pm8.3$  & \textbf{\boldmath$86.7\%\pm6.1$}  \\
+   \cmidrule(lr){2-3}\cmidrule(lr){4-9}
+   \multirow{3}{*}{Bash$\leftrightarrow$Nushell}          & \multirow{3}{*}{w/o TN requirement}  & DeepSeek v4 pro & $92.0\%\pm4.0$  & $42.7\%\pm6.1$                    & $73.3\%\pm4.6$                    & $65.3\%\pm6.1$                    & $44.0\%\pm4.0$  & \textbf{\boldmath$86.7\%\pm2.3$}  \\
+                                                          &                                      & Qwen3.8-Flash   & $93.3\%\pm4.6$  & $58.7\%\pm12.9$                   & $84.0\%\pm4.0$                    & $82.7\%\pm6.1$                    & $68.0\%\pm6.9$  & \textbf{\boldmath$92.0\%\pm6.9$}  \\
+                                                          &                                      & GLM 5.3 Flash   & $89.3\%\pm2.3$  & $68.0\%\pm4.0$                    & \textbf{\boldmath$89.3\%\pm4.6$}  & $58.7\%\pm6.1$                    & $53.3\%\pm6.1$  & $68.0\%\pm8.0$                    \\
+   \midrule
+   \multirow{3}{*}{LaTeX$\leftrightarrow$Typst}           & \multirow{3}{*}{With TN requirement} & DeepSeek v4 pro & ---             & $35.2\%\pm8.5$                    & $14.8\%\pm8.5$                    & $72.2\%\pm11.1$                   & $31.5\%\pm3.2$  & \textbf{\boldmath$74.1\%\pm3.2$}  \\
+                                                          &                                      & Qwen3.8-Flash   & ---             & $5.6\%\pm0.0$                     & $11.1\%\pm0.0$                    & $18.5\%\pm3.2$                    & $14.8\%\pm6.4$  & \textbf{\boldmath$25.9\%\pm14.0$} \\
+                                                          &                                      & GLM 5.3 Flash   & ---             & $29.6\%\pm6.4$                    & $13.0\%\pm3.2$                    & $44.4\%\pm5.6$                    & $20.4\%\pm8.5$  & \textbf{\boldmath$66.7\%\pm9.6$}  \\
+   \cmidrule(lr){2-3}\cmidrule(lr){4-9}
+   \multirow{3}{*}{Verilog$\leftrightarrow$SystemVerilog} & \multirow{3}{*}{With TN requirement} & DeepSeek v4 pro & ---             & $7.8\%\pm3.4$                     & $9.8\%\pm3.4$                     & \textbf{\boldmath$100.0\%\pm0.0$} & $11.8\%\pm0.0$  & $58.8\%\pm15.6$                   \\
+                                                          &                                      & Qwen3.8-Flash   & ---             & $9.8\%\pm3.4$                     & $11.8\%\pm0.0$                    & \textbf{\boldmath$100.0\%\pm0.0$} & $11.8\%\pm0.0$  & $41.2\%\pm5.9$                    \\
+                                                          &                                      & GLM 5.3 Flash   & ---             & $11.8\%\pm0.0$                    & $11.8\%\pm0.0$                    & \textbf{\boldmath$100.0\%\pm0.0$} & $11.8\%\pm0.0$  & $88.2\%\pm10.2$                   \\
+   \cmidrule(lr){2-3}\cmidrule(lr){4-9}
+   \multirow{3}{*}{Bash$\leftrightarrow$Nushell}          & \multirow{3}{*}{With TN requirement} & DeepSeek v4 pro & ---             & $96.3\%\pm3.2$                    & $98.1\%\pm3.2$                    & \textbf{\boldmath$100.0\%\pm0.0$} & $96.3\%\pm3.2$  & $98.1\%\pm3.2$                    \\
+                                                          &                                      & Qwen3.8-Flash   & ---             & $98.1\%\pm3.2$                    & $98.1\%\pm3.2$                    & \textbf{\boldmath$100.0\%\pm0.0$} & $98.1\%\pm3.2$  & $94.4\%\pm5.6$                    \\
+                                                          &                                      & GLM 5.3 Flash   & ---             & \textbf{\boldmath$100.0\%\pm0.0$} & \textbf{\boldmath$100.0\%\pm0.0$} & \textbf{\boldmath$100.0\%\pm0.0$} & $98.1\%\pm3.2$  & \textbf{\boldmath$100.0\%\pm0.0$} \\
+   \bottomrule
+  \end{tabular}
+ }
+\end{table}
+
+Table~\ref{tab:re-strata} shows that model-side conditions fare worse on the TN-requiring Typst and SV tasks than on the non-TN-requiring tasks, and that retry's effectiveness varies by task.
+Nushell modification tasks approach the pass-rate ceiling, making them useful for checking behavior after local edits.
+Table~\ref{tab:cov} gives further detail on completion and TN-specific outcomes.
+
+On mixed SV tasks, retry passes all tasks for all three models, showing that compilation and execution feedback can repair model-side errors in this task set, but this repair requires repeated generation, compilation, and checking.
+Rosetta uses fewer tokens, with model-dependent quality that is especially close to retry for GLM.
+Table~\ref{tab:covextra-all} gives the full cost comparison.
+
+Table~\ref{tab:cov} details the TN-requiring Typst, SV, and Nushell tasks from Table~\ref{tab:re-strata}, listing bare and Rosetta for item-wise comparison.
+The shared columns report compile/run success, full-task success, and TN-specific success; the last measure is TN write-out for completion tasks and behavioral success on inside-TN edits for modification tasks.
+
+\begin{table}
+ \centering
+ \footnotesize
+ \caption{Completion and TN-specific outcomes in TN-requiring tasks.
+  Each cell is the mean across three repetitions $\pm$ sample SD in percentage points.
+  Compile/run denotes compilation for Typst/SV and execution for Nushell; Full pass requires all task criteria; TN success denotes TN write-out for completion tasks and behavioral success on inside-TN edits for modification tasks.
+  Sample sizes per model and condition are 54 runs for Typst, 51 for SV, and 54 for Nushell; the Nushell TN-success rate covers the nine inside-TN tasks (27 runs per model and condition).
+  Macro-average is the unweighted mean of the nine tool-pair--model cell means.
+ }
+ \label{tab:cov}
+ \begin{tabular}{@{}lllrrr@{}}
+  \toprule
+  Tool pair                      & Model                            & Condition      & Compile/run                & Full pass                  & TN success                 \\
+  \midrule
+  \multirow{6}{*}{LaTeX$\leftrightarrow$Typst ($n{=}54$)}
+                                 & \multirow{2}{*}{DeepSeek v4 pro} & bare           & 55.6\% $\pm$ 14.7          & 35.2\% $\pm$ 8.5           & 77.8\% $\pm$ 0.0           \\
+                                 &                                  & Rosetta (Ours) & \textbf{90.7\% $\pm$ 6.4}  & \textbf{74.1\% $\pm$ 3.2}  & \textbf{94.4\% $\pm$ 5.6}  \\
+                                 & \multirow{2}{*}{Qwen3.8-Flash}   & bare           & 16.7\% $\pm$ 5.6           & 5.6\% $\pm$ 0.0            & 35.2\% $\pm$ 8.5           \\
+                                 &                                  & Rosetta (Ours) & \textbf{46.3\% $\pm$ 8.5}  & \textbf{25.9\% $\pm$ 14.0} & \textbf{64.8\% $\pm$ 16.0} \\
+                                 & \multirow{2}{*}{GLM 5.3 Flash}   & bare           & 42.6\% $\pm$ 12.8          & 29.6\% $\pm$ 6.4           & \textbf{88.9\% $\pm$ 0.0}  \\
+                                 &                                  & Rosetta (Ours) & \textbf{90.7\% $\pm$ 3.2}  & \textbf{66.7\% $\pm$ 9.6}  & 83.3\% $\pm$ 5.6           \\
+  \midrule
+  \multirow{6}{*}{Verilog$\leftrightarrow$SystemVerilog ($n{=}51$)}
+                                 & \multirow{2}{*}{DeepSeek v4 pro} & bare           & 7.8\% $\pm$ 3.4            & 7.8\% $\pm$ 3.4            & 98.0\% $\pm$ 3.4           \\
+                                 &                                  & Rosetta (Ours) & \textbf{58.8\% $\pm$ 15.6} & \textbf{58.8\% $\pm$ 15.6} & 100.0\% $\pm$ 0.0          \\
+                                 & \multirow{2}{*}{Qwen3.8-Flash}   & bare           & 9.8\% $\pm$ 3.4            & 9.8\% $\pm$ 3.4            & \textbf{100.0\% $\pm$ 0.0} \\
+                                 &                                  & Rosetta (Ours) & \textbf{41.2\% $\pm$ 5.9}  & \textbf{41.2\% $\pm$ 5.9}  & 100.0\% $\pm$ 0.0          \\
+                                 & \multirow{2}{*}{GLM 5.3 Flash}   & bare           & 11.8\% $\pm$ 0.0           & 11.8\% $\pm$ 0.0           & \textbf{100.0\% $\pm$ 0.0} \\
+                                 &                                  & Rosetta (Ours) & \textbf{88.2\% $\pm$ 10.2} & \textbf{88.2\% $\pm$ 10.2} & 98.0\% $\pm$ 3.4           \\
+  \midrule
+  \multirow{6}{*}{Bash$\leftrightarrow$Nushell ($n{=}54$)}
+                                 & \multirow{2}{*}{DeepSeek v4 pro} & bare           & 96.3\% $\pm$ 3.2           & 96.3\% $\pm$ 3.2           & \textbf{100.0\% $\pm$ 0.0} \\
+                                 &                                  & Rosetta (Ours) & \textbf{98.1\% $\pm$ 3.2}  & \textbf{98.1\% $\pm$ 3.2}  & 96.3\% $\pm$ 6.4           \\
+                                 & \multirow{2}{*}{Qwen3.8-Flash}   & bare           & \textbf{98.1\% $\pm$ 3.2}  & \textbf{98.1\% $\pm$ 3.2}  & \textbf{96.3\% $\pm$ 3.2}  \\
+                                 &                                  & Rosetta (Ours) & 96.3\% $\pm$ 6.4           & 94.4\% $\pm$ 5.6           & 88.9\% $\pm$ 11.1          \\
+                                 & \multirow{2}{*}{GLM 5.3 Flash}   & bare           & \textbf{100.0\% $\pm$ 0.0} & \textbf{100.0\% $\pm$ 0.0} & \textbf{100.0\% $\pm$ 0.0} \\
+                                 &                                  & Rosetta (Ours) & \textbf{100.0\% $\pm$ 0.0} & \textbf{100.0\% $\pm$ 0.0} & \textbf{100.0\% $\pm$ 0.0} \\
+  \midrule
+  \multirow{2}{*}{Macro-average} & \multirow{2}{*}{All models}      & bare           & 48.7\%                     & 43.8\%                     & 88.5\%                     \\
+                                 &                                  & Rosetta (Ours) & \textbf{78.9\%}            & \textbf{71.9\%}            & \textbf{91.7\%}            \\
+  \bottomrule
+ \end{tabular}
+\end{table}
+
+TN write-out is not the main bottleneck: most SV conditions write all the content that the TN requirements of those tasks ask for, while Typst write-out varies by model and condition.
+Larger differences arise in compilation and end-to-end passes.
+The layer combines translated content and correctly written TN regions into a deliverable artifact; SV end-to-end delivery additionally requires behavioral consistency.
+Across all nine tool-pair--model cells, Rosetta raises the macro-average compile/run rate from 48.7\% to 78.9\% and full-pass rate from 43.8\% to 71.9\%; TN success rises from 88.5\% to 91.7\%.
+The individual rows retain the model-specific exceptions hidden by these averages, including the lower Qwen Nushell result.
+
+The layer leads on the non-TN checks across all three models.
+Discordant cases are dominated by bare failing and Rosetta passing.
+Among Typst end-to-end results, only one case (GLM) has bare passing and Rosetta failing; among the 93 discordant SV compilation cases, only 6 have this direction.
+
+For Nushell, full-pass performance is similar overall for bare and Rosetta, with inconsistent directions across models (Table~\ref{tab:cov}).
+Each edit type applies to nine of the 18 tasks, or $9\times3\times3=81$ runs across the three models.
+For requested edits outside TN regions, Rosetta succeeds in all three models; bare reaches 92.6\%, 100.0\%, and 100.0\% for DeepSeek, Qwen, and GLM, respectively.
+All 81 Rosetta runs requesting an edit outside the TN region pass the behavioral checks.
+Of the 81 runs requesting an edit inside the TN region, 77 pass those checks; the released run-level records do not separately encode source-level preservation or the looser marked-block-change diagnostic.
+
+\section{Conclusion}\label{sec:conclusion}
+
+On the evaluated tasks, direct use of unfamiliar tools reduced pass rates across four tool pairs and three models, and the model-side conditions we test did not close the gap; we call this the \emph{Agent--Tool Compatibility Crisis}.
+We therefore place the solution on the software side: the \emph{Rosetta Compatibility Layer} lets agents read and write familiar languages while humans use unfamiliar tools, converting representations deterministically and reusing existing ecosystem facilities.
+Across four pairs and three models, delivered unfamiliar-tool artifacts cost essentially the same as direct familiar-tool writing on the non-TN-requiring tasks, and reach a macro-averaged pass rate of 86.8\%, against 89.2\% for familiar writing.
+The TN-requiring set shows the same layer serving requirements outside the convertible subset.
+A limitation is that these findings come from small task sets, and we characterize the end-to-end workflow rather than isolating each component.
+Such a layer could ship with a new tool release and lower that tool's adoption cost.
+
+\section*{Data Availability}
+The repository provides tasks, scoring code, adapters and instructions to restore the nine databases from Spider 1.0.
+The reported model runs used the research implementation. The repository provides reconstructed research adapters for replay alongside the current software, which includes post-study fixes.
+We include aggregate counts for tasks without target-native requirements and compact run records for tasks with such requirements.
+These data support recalculation of the reported headline pass rates and selected diagnostics.
+Raw model conversations and credentials are excluded. Fresh generations may differ across runs and model versions.
+
+\printbibliography
+
+\end{document}

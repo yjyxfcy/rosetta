@@ -1,0 +1,32 @@
+\documentclass{article}
+\begin{document}
+
+\section{Schema changes}
+
+The migration steps recorded by the deployment tool were:
+
+Line 1 of 6: Schema version bumped to 14.
+Line 2 of 6: Backfill job completed in six minutes.
+Line 3 of 6: Index rebuild finished without errors.
+
+\section{Verification}
+
+Checks run after the migration were:
+
+Line 4 of 6: Row counts matched the source.
+Line 5 of 6: Checksums matched the source.
+Line 6 of 6: Replication lag returned to normal.
+
+\section{Data}
+
+\begin{tabular}{lrr}
+\hline
+Region & Units & Revenue \\
+\hline
+North & 120 & 4800 \\
+South & 90 & 3600 \\
+\multicolumn{3}{c}{Total: 210 units} \\
+\hline
+\end{tabular}
+
+\end{document}

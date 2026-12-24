@@ -1,0 +1,1 @@
+jq -r '.[] | select(.port > 3000) | "\(.service) \(.port)"' configs.json

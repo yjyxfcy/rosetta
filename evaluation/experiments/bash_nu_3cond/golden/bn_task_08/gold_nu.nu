@@ -1,0 +1,1 @@
+(open --raw "access.log" | lines | sort | first 3) | str join "\n"

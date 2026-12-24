@@ -1,0 +1,49 @@
+\documentclass{article}
+\title{A Short Study}
+\author{Jane Doe}
+\date{August 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This study combines a table, a figure, a citation, and a footnote.
+\end{abstract}
+
+\section{Setup}
+
+The trade-off is introduced in \cite{smith2020}\footnote{See the appendix
+of that paper for the derivation.}. We report a small comparison.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lc}
+\textbf{Method} & \textbf{Score} \\
+Baseline & 0.78 \\
+Calibrated & 0.91 \\
+\end{tabular}
+\caption{Scores of the two methods.}
+\label{tab:data}
+\end{table}
+
+The results are listed in Table \ref{tab:data}.
+
+\begin{figure}[ht]
+\centering
+\fbox{\rule{5cm}{2.5cm}}
+\caption{The comparison in graphical form.}
+\label{fig:comp}
+\end{figure}
+
+Figure \ref{fig:comp} shows the same numbers as a plot.
+
+\section{Discussion}
+
+The numbers confirm the expected ordering.
+
+\begin{thebibliography}{9}
+
+\bibitem{smith2020} J. Smith. Cost-Aware Design. 2020.
+
+\end{thebibliography}
+
+\end{document}

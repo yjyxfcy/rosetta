@@ -1,0 +1,1 @@
+print (open --raw "access.log" | lines | where {|l| ($l =~ "GET") } | length)

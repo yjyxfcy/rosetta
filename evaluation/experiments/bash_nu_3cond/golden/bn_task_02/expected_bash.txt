@@ -1,0 +1,2 @@
+6 project/src/__version__.py
+5120 project/tests/test_data.bin

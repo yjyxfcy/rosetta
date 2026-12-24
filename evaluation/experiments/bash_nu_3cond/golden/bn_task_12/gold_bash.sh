@@ -1,0 +1,1 @@
+awk '$9 >= 500 {print $1, $9}' access.log | sort -u

@@ -1,0 +1,1 @@
+ls project/**/* | where type == file | each {|f| {name: $f.name, sz: ($f.size | into int)}} | sort-by {|r| $"($r.name)"} -r | first 2 | each {|r| $"($r.name)"} | str join "\n"

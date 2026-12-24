@@ -1,0 +1,8 @@
+[{"host":"web-01","cpu":45,"mem":72,"disk":58,"status":"ok","region":"us-east"},
+ {"host":"web-02","cpu":82,"mem":91,"disk":45,"status":"warning","region":"us-east"},
+ {"host":"db-01","cpu":23,"mem":55,"disk":89,"status":"ok","region":"us-west"},
+ {"host":"db-02","cpu":67,"mem":78,"disk":34,"status":"ok","region":"us-west"},
+ {"host":"cache-01","cpu":12,"mem":88,"disk":22,"status":"ok","region":"eu-west"},
+ {"host":"cache-02","cpu":95,"mem":94,"disk":67,"status":"critical","region":"eu-west"},
+ {"host":"worker-01","cpu":56,"mem":45,"disk":78,"status":"ok","region":"us-east"},
+ {"host":"worker-02","cpu":78,"mem":62,"disk":91,"status":"warning","region":"us-west"}]

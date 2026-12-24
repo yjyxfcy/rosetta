@@ -1,0 +1,44 @@
+\documentclass{article}
+\begin{document}
+
+\section{Results}
+
+The scores are in Table \ref{tab:main} and the ablation in Table
+\ref{tab:abl}. The combined objective is defined in Equation \ref{eq:comb}.
+
+\begin{equation}
+s = x^2 + \alpha
+\label{eq:comb}
+\end{equation}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lc}
+\textbf{Model} & \textbf{Score} \\
+Baseline & 0.78 \\
+Calibrated & 0.91 \\
+\end{tabular}
+\caption{Main scores.}
+\label{tab:main}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lc}
+\textbf{Config} & \textbf{Score} \\
+base & 0.80 \\
+full & 0.91 \\
+\end{tabular}
+\caption{Ablation scores.}
+\label{tab:abl}
+\end{table}
+
+The ordering is consistent with \cite{smith2020}.
+
+\begin{thebibliography}{9}
+
+\bibitem{smith2020} J. Smith. Calibration Methods. 2020.
+
+\end{thebibliography}
+
+\end{document}

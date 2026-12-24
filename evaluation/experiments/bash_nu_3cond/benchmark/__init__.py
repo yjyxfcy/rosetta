@@ -1,0 +1,1 @@
+"""Bash-vs-Nushell benchmark package (task definitions + build gate)."""

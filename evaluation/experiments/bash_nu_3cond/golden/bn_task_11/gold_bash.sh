@@ -1,0 +1,1 @@
+awk '{print $6, $7}' access.log | sort -u | head -5

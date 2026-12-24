@@ -1,0 +1,1 @@
+print (open --raw "orders.tsv" | lines | skip 1 | str join (char nl) | from tsv -n | get column5 | math sum)

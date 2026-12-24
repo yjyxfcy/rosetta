@@ -1,0 +1,6 @@
+- `project/`  — directory tree:
+- docs/manual.pdf
+- logs/error.log
+- src/__version__.py
+- src/large_data.bin
+- tests/test_data.bin

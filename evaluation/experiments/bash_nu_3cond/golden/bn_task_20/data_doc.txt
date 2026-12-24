@@ -1,0 +1,2 @@
+- `configs.json` — JSON array of objects with keys service, port, instances, health, dependencies. Example
+  `{"service":"api-gateway","port":8080,"instances":3,"health":"ok","dependencies":["auth-svc","cache"]}`

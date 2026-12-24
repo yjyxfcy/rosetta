@@ -1,0 +1,66 @@
+\documentclass{article}
+\begin{document}
+
+% @TYPST-PASSTHROUGH
+% #let ln = counter("line")
+% #let mark() = {
+%   ln.step()
+%   context [Line #ln.get().first() of #ln.final().first(): ]
+% }
+% @END-TYPST-PASSTHROUGH
+
+\section{Schema changes}
+
+The migration steps recorded by the deployment tool were:
+
+% @TYPST-PASSTHROUGH
+% #mark()
+% @END-TYPST-PASSTHROUGH
+
+Schema version bumped to 14.
+% @TYPST-PASSTHROUGH
+% #mark()
+% @END-TYPST-PASSTHROUGH
+
+Backfill job completed in six minutes.
+% @TYPST-PASSTHROUGH
+% #mark()
+% @END-TYPST-PASSTHROUGH
+
+Index rebuild finished without errors.
+
+\section{Verification}
+
+Checks run after the migration were:
+
+% @TYPST-PASSTHROUGH
+% #mark()
+% @END-TYPST-PASSTHROUGH
+
+Row counts matched the source.
+% @TYPST-PASSTHROUGH
+% #mark()
+% @END-TYPST-PASSTHROUGH
+
+Checksums matched the source.
+% @TYPST-PASSTHROUGH
+% #mark()
+% @END-TYPST-PASSTHROUGH
+
+Replication lag returned to normal.
+
+\section{Data}
+
+% <<GAP>>
+\begin{tabular}{lrr}
+\hline
+Region & Units & Revenue \\
+\hline
+North & 120 & 4800 \\
+South & 90 & 3600 \\
+\multicolumn{3}{c}{Total: 210 units} \\
+\hline
+\end{tabular}
+% <<ENDGAP>>
+
+\end{document}

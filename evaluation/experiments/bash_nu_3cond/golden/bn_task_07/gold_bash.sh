@@ -1,0 +1,1 @@
+cat access.log | cut -d' ' -f1 | sort -u | head -5

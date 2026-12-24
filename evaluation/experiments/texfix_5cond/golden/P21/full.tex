@@ -1,0 +1,42 @@
+\documentclass{article}
+\begin{document}
+
+\section{Report}
+
+The experiments compare the proposed method against a baseline. The full
+method set is shown in Table \ref{tab:methods}; the ablation appears in
+Table \ref{tab:ablation}, and the overall picture is drawn in Figure
+\ref{fig:overview}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lcc}
+\textbf{Method} & \textbf{Accuracy} & \textbf{Loss} \\
+Baseline & 0.78 & 0.52 \\
+Calibrated & 0.91 & 0.31 \\
+\end{tabular}
+\caption{Methods and their scores.}
+\label{tab:methods}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lc}
+\textbf{Component} & \textbf{Score} \\
+w/o calibration & 0.82 \\
+with calibration & 0.91 \\
+\end{tabular}
+\caption{Ablation of the calibration component.}
+\label{tab:ablation}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\fbox{\rule{6cm}{3cm}}
+\caption{Overview of the accuracy and loss trade-off.}
+\label{fig:overview}
+\end{figure}
+
+The calibrated method wins on both tables, and the figure confirms it.
+
+\end{document}

@@ -1,0 +1,1 @@
+jq -r '.[] | select(.mem > 85) | "\(.host)"' servers.json

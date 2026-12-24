@@ -1,0 +1,37 @@
+pair,model,condition,n,syntax_chars_per_run,share_pct
+texfix,DeepSeek v4 pro,guide,60,3494,33.3
+texfix,DeepSeek v4 pro,skill,60,3769,34.2
+texfix,DeepSeek v4 pro,compat,60,505,27.0
+texfix,Qwen3.8-Flash,guide,60,2428,32.4
+texfix,Qwen3.8-Flash,skill,60,5158,38.8
+texfix,Qwen3.8-Flash,compat,60,1810,22.1
+texfix,GLM 5.3 Flash,guide,60,6102,39.0
+texfix,GLM 5.3 Flash,skill,60,6295,36.5
+texfix,GLM 5.3 Flash,compat,60,1489,24.6
+eda,DeepSeek v4 pro,guide,78,589,26.2
+eda,DeepSeek v4 pro,skill,78,367,17.2
+eda,DeepSeek v4 pro,compat,78,310,14.3
+eda,Qwen3.8-Flash,guide,78,1464,41.9
+eda,Qwen3.8-Flash,skill,78,1469,41.2
+eda,Qwen3.8-Flash,compat,78,374,19.6
+eda,GLM 5.3 Flash,guide,78,982,27.8
+eda,GLM 5.3 Flash,skill,78,864,29.4
+eda,GLM 5.3 Flash,compat,78,381,23.5
+sql,DeepSeek v4 pro,guide,75,352,30.9
+sql,DeepSeek v4 pro,skill,75,495,29.0
+sql,DeepSeek v4 pro,compat,73,16,5.6
+sql,Qwen3.8-Flash,guide,75,730,31.1
+sql,Qwen3.8-Flash,skill,75,1412,44.2
+sql,Qwen3.8-Flash,compat,75,77,9.0
+sql,GLM 5.3 Flash,guide,75,831,42.4
+sql,GLM 5.3 Flash,skill,75,1501,46.1
+sql,GLM 5.3 Flash,compat,75,205,16.2
+bash,DeepSeek v4 pro,guide,75,660,34.8
+bash,DeepSeek v4 pro,skill,75,934,31.0
+bash,DeepSeek v4 pro,compat,74,92,14.9
+bash,Qwen3.8-Flash,guide,75,821,31.8
+bash,Qwen3.8-Flash,skill,75,1345,35.7
+bash,Qwen3.8-Flash,compat,75,412,22.9
+bash,GLM 5.3 Flash,guide,75,2809,42.7
+bash,GLM 5.3 Flash,skill,75,3272,43.9
+bash,GLM 5.3 Flash,compat,75,616,26.0

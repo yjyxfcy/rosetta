@@ -1,0 +1,1 @@
+find project -type f -printf "%s %p\n" | sort -k1,1n | head -2

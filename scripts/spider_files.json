@@ -1,0 +1,90 @@
+{
+  "battle_death": {
+    "sha256": "12569f4493a9655639c4ea86ba4bd8a4ea6411e1b8ae0e1fdf3d6a995344265d",
+    "size": 28672,
+    "paths": [
+      "evaluation/experiments/sql_prql_3cond/benchmark/databases/battle_death.db",
+      "paper_benchmark/sql/R/sq_sp_05/battle_death.db",
+      "paper_benchmark/sql/R/sq_sp_20/battle_death.db"
+    ]
+  },
+  "car_1": {
+    "sha256": "9d851e396e02997a1de073ae982fe1e4b1769fdffce2fac6e325857a3a938709",
+    "size": 65536,
+    "paths": [
+      "evaluation/experiments/sql_prql_3cond/benchmark/databases/car_1.db",
+      "paper_benchmark/sql/R/sq_sp_11/car_1.db",
+      "paper_benchmark/sql/R/sq_sp_13/car_1.db",
+      "paper_benchmark/sql/R/sq_sp_17/car_1.db"
+    ]
+  },
+  "concert_singer": {
+    "sha256": "4fa1ba5ab4577e895271088b1dc44aa94be88e25a54293317a67584112ef059d",
+    "size": 36864,
+    "paths": [
+      "evaluation/experiments/sql_prql_3cond/benchmark/databases/concert_singer.db",
+      "paper_benchmark/sql/R/sq_sp_03/concert_singer.db",
+      "paper_benchmark/sql/R/sq_sp_04/concert_singer.db",
+      "paper_benchmark/sql/R/sq_sp_10/concert_singer.db",
+      "paper_benchmark/sql/R/sq_sp_23/concert_singer.db"
+    ]
+  },
+  "dog_kennels": {
+    "sha256": "ea5fbc6cf6aaf500371c5c121c339d9802ba6f5fbecd948a5274c0b487a9f486",
+    "size": 49152,
+    "paths": [
+      "evaluation/experiments/sql_prql_3cond/benchmark/databases/dog_kennels.db",
+      "paper_benchmark/sql/R/sq_sp_01/dog_kennels.db",
+      "paper_benchmark/sql/R/sq_sp_08/dog_kennels.db",
+      "paper_benchmark/sql/R/sq_sp_09/dog_kennels.db",
+      "paper_benchmark/sql/R/sq_sp_12/dog_kennels.db",
+      "paper_benchmark/sql/R/sq_sp_21/dog_kennels.db"
+    ]
+  },
+  "flight_2": {
+    "sha256": "db777ba6488ae2b515cb138d71ff23c4533e5fd0355854648a1102faff3fb7af",
+    "size": 77824,
+    "paths": [
+      "evaluation/experiments/sql_prql_3cond/benchmark/databases/flight_2.db",
+      "paper_benchmark/sql/R/sq_sp_15/flight_2.db",
+      "paper_benchmark/sql/R/sq_sp_22/flight_2.db"
+    ]
+  },
+  "hr_1": {
+    "sha256": "5e3358561f210b2f75d9ced5eafc13744c773f3f27eb8e0967afddd21fb25350",
+    "size": 69632,
+    "paths": [
+      "evaluation/experiments/sql_prql_3cond/benchmark/databases/hr_1.db",
+      "paper_benchmark/sql/R/sq_sp_25/hr_1.db"
+    ]
+  },
+  "poker_player": {
+    "sha256": "63fffd7b68524f07a742a74b74b95a4ba178e6419f3574b9ee78b8dda1df46ba",
+    "size": 20480,
+    "paths": [
+      "evaluation/experiments/sql_prql_3cond/benchmark/databases/poker_player.db",
+      "paper_benchmark/sql/R/sq_sp_06/poker_player.db",
+      "paper_benchmark/sql/R/sq_sp_07/poker_player.db",
+      "paper_benchmark/sql/R/sq_sp_14/poker_player.db",
+      "paper_benchmark/sql/R/sq_sp_16/poker_player.db",
+      "paper_benchmark/sql/R/sq_sp_18/poker_player.db"
+    ]
+  },
+  "small_bank_1": {
+    "sha256": "981992bc10f2a98b186be259ff031d195db7393e355e475de1e3da6e0c685f16",
+    "size": 28672,
+    "paths": [
+      "evaluation/experiments/sql_prql_3cond/benchmark/databases/small_bank_1.db",
+      "paper_benchmark/sql/R/sq_sp_24/small_bank_1.db"
+    ]
+  },
+  "student_transcripts_tracking": {
+    "sha256": "5a1f4928a1fd36f6edb31c4f054203b2e2fab6b18e5951c4f5633628f82a8e56",
+    "size": 49152,
+    "paths": [
+      "evaluation/experiments/sql_prql_3cond/benchmark/databases/student_transcripts_tracking.db",
+      "paper_benchmark/sql/R/sq_sp_02/student_transcripts_tracking.db",
+      "paper_benchmark/sql/R/sq_sp_19/student_transcripts_tracking.db"
+    ]
+  }
+}

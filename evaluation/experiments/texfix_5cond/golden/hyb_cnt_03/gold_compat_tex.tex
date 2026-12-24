@@ -1,0 +1,39 @@
+\documentclass{article}
+\begin{document}
+
+% @TYPST-PASSTHROUGH
+% #let part = counter("part")
+% #show heading.where(level: 1): it => {
+%   part.step()
+%   it
+%   context [ Part #part.get().first() of #part.final().first()]
+% }
+% @END-TYPST-PASSTHROUGH
+
+\section{Baseline}
+
+The baseline pipeline processed 4.2 million records per hour.
+
+\section{Upgrade}
+
+The upgrade moved the transform step onto the cluster.
+
+\section{Rollout}
+
+The rollout ran region by region over two weeks.
+
+\section{Data}
+
+% <<GAP>>
+\begin{tabular}{lrr}
+\hline
+Stage & Records & Minutes \\
+\hline
+Extract & 120 & 48 \\
+Transform & 90 & 36 \\
+\multicolumn{3}{c}{Total: 210 minutes} \\
+\hline
+\end{tabular}
+% <<ENDGAP>>
+
+\end{document}

@@ -1,0 +1,5 @@
+api-gateway 3
+auth-svc 2
+worker 5
+webui 2
+scheduler 2

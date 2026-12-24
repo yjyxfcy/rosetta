@@ -1,0 +1,49 @@
+\documentclass{article}
+\usepackage{url}
+\begin{document}
+
+% @TYPST-PASSTHROUGH
+% #show outline.entry: it => {
+%   it.element.body
+%   [ --- ]
+%   context text(fill: red, weight: "bold")[#it.element.location().page()]
+% }
+% @END-TYPST-PASSTHROUGH
+
+% @TYPST-PASSTHROUGH
+% #outline()
+% @END-TYPST-PASSTHROUGH
+
+\section{Overview}
+
+This report summarises the third quarter. The full dataset is published at
+\url{https://example.com/q3}.\footnote{Figures are provisional.}
+
+\section{Findings}
+
+The review produced three findings:
+\begin{enumerate}
+  \item Revenue rose in every region.
+  \begin{itemize}
+    \item The northern region grew fastest.
+  \end{itemize}
+  \item Costs stayed flat.
+\end{enumerate}
+
+\section{Data}
+
+The table below lists unit sales by region.
+
+% <<GAP>>
+\begin{tabular}{lrr}
+\hline
+Region & Units & Revenue \\
+\hline
+North & 120 & 4800 \\
+South & 90 & 3600 \\
+\multicolumn{3}{c}{Total: 210 units} \\
+\hline
+\end{tabular}
+% <<ENDGAP>>
+
+\end{document}

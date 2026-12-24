@@ -1,0 +1,1 @@
+jq -r '.[] | select(.instances >= 2) | "\(.service) \(.instances)"' configs.json

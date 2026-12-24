@@ -1,0 +1,1 @@
+for f in alpha.txt beta.txt gamma.txt; do echo "process $f"; done

@@ -1,0 +1,1 @@
+"""SQL↔PRQL compatibility layer (deterministic, no LLM)."""

@@ -1,0 +1,73 @@
+pair,model,condition,n,pass,compile,compile_fail,compile_minus_pass
+eda,DS,familiar,78,74,78,0,4
+eda,DS,Rosetta (Ours),78,74,78,0,4
+eda,DS,bare,78,43,46,32,3
+eda,DS,guide,78,49,53,25,4
+eda,DS,retry,78,75,78,0,3
+eda,DS,skill,78,43,47,31,4
+eda,Qwen,familiar,78,75,78,0,3
+eda,Qwen,Rosetta (Ours),78,76,78,0,2
+eda,Qwen,bare,78,52,55,23,3
+eda,Qwen,guide,78,53,57,21,4
+eda,Qwen,retry,78,71,77,1,6
+eda,Qwen,skill,78,49,55,23,6
+eda,GLM,familiar,78,70,78,0,8
+eda,GLM,Rosetta (Ours),78,75,78,0,3
+eda,GLM,bare,78,45,48,30,3
+eda,GLM,guide,78,50,54,24,4
+eda,GLM,retry,78,76,78,0,2
+eda,GLM,skill,78,48,52,26,4
+sql,DS,familiar,75,65,75,0,10
+sql,DS,Rosetta (Ours),75,63,75,0,12
+sql,DS,bare,75,31,38,37,7
+sql,DS,guide,75,47,52,23,5
+sql,DS,retry,75,62,75,0,13
+sql,DS,skill,75,36,46,29,10
+sql,Qwen,familiar,75,64,75,0,11
+sql,Qwen,Rosetta (Ours),75,63,75,0,12
+sql,Qwen,bare,75,16,19,56,3
+sql,Qwen,guide,75,51,58,17,7
+sql,Qwen,retry,75,49,75,0,26
+sql,Qwen,skill,75,34,41,34,7
+sql,GLM,familiar,75,67,75,0,8
+sql,GLM,Rosetta (Ours),75,65,75,0,10
+sql,GLM,bare,75,18,28,47,10
+sql,GLM,guide,75,57,63,12,6
+sql,GLM,retry,75,59,75,0,16
+sql,GLM,skill,75,31,41,34,10
+texfix,DS,familiar,60,48,53,7,5
+texfix,DS,Rosetta (Ours),60,49,58,2,9
+texfix,DS,bare,60,33,45,15,12
+texfix,DS,retry,60,29,53,7,24
+texfix,DS,skill,60,32,48,12,16
+texfix,DS,guide,60,34,35,25,1
+texfix,Qwen,familiar,60,51,55,5,4
+texfix,Qwen,Rosetta (Ours),60,51,60,0,9
+texfix,Qwen,bare,60,19,33,27,14
+texfix,Qwen,retry,60,23,44,16,21
+texfix,Qwen,skill,60,37,53,7,16
+texfix,Qwen,guide,60,29,29,31,0
+texfix,GLM,familiar,60,53,60,0,7
+texfix,GLM,Rosetta (Ours),60,51,60,0,9
+texfix,GLM,bare,60,31,52,8,21
+texfix,GLM,retry,60,38,56,4,18
+texfix,GLM,skill,60,36,54,6,18
+texfix,GLM,guide,60,29,30,30,1
+nu,DS,familiar,75,69,75,0,6
+nu,DS,Rosetta (Ours),75,65,75,0,10
+nu,DS,bare,75,32,73,2,41
+nu,DS,guide,75,55,70,5,15
+nu,DS,retry,75,49,75,0,26
+nu,DS,skill,75,33,74,1,41
+nu,Qwen,familiar,75,70,75,0,5
+nu,Qwen,Rosetta (Ours),75,69,75,0,6
+nu,Qwen,bare,75,44,68,7,24
+nu,Qwen,guide,75,63,70,5,7
+nu,Qwen,retry,75,62,75,0,13
+nu,Qwen,skill,75,51,74,1,23
+nu,GLM,familiar,75,67,74,1,7
+nu,GLM,Rosetta (Ours),75,51,75,0,24
+nu,GLM,bare,75,51,75,0,24
+nu,GLM,guide,75,67,74,1,7
+nu,GLM,retry,75,44,75,0,31
+nu,GLM,skill,75,40,75,0,35

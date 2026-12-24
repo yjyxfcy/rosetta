@@ -1,0 +1,1 @@
+open "servers.json" | where {|r| $r.status == "ok" } | select host cpu | first 5 | each {|r| $"($r.host) ($r.cpu)"} | str join "\n"

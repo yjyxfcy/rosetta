@@ -1,0 +1,1 @@
+open "configs.json" | where {|r| $r.instances >= 2 } | select service instances | each {|r| $"($r.service) ($r.instances)"} | str join "\n"

@@ -1,0 +1,80 @@
+\documentclass{article}
+\title{The Complete Study}
+\author{Jane Doe}
+\date{August 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper combines every structure: tables, a figure, an equation,
+footnotes, citations, code, and a quotation.
+\end{abstract}
+
+\section{Introduction}
+
+A principle is often quoted:
+\begin{quote}
+Measure the tool before you trust the agent with it \cite{smith2020}.
+\end{quote}
+The setup runs with \texttt{uv run experiment}\footnote{See the project
+README\cite{jones2019}.}.
+
+\section{Results}
+
+The main scores are in Table \ref{tab:main}, the ablation in Table
+\ref{tab:abl}, and the overview in Figure \ref{fig:overview}. The objective
+is defined in Equation \ref{eq:obj}\footnote{The derivation appears in the
+appendix.}.
+
+\begin{equation}
+s = x^2 + \alpha
+\label{eq:obj}
+\end{equation}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lc}
+\textbf{Model} & \textbf{Score} \\
+Baseline & 0.78 \\
+Calibrated & 0.91 \\
+\end{tabular}
+\caption{Main scores.}
+\label{tab:main}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lc}
+\textbf{Config} & \textbf{Score} \\
+base & 0.80 \\
+full & 0.91 \\
+\end{tabular}
+\caption{Ablation scores.}
+\label{tab:abl}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\fbox{\rule{5cm}{2.5cm}}
+\caption{Overview plot.}
+\label{fig:overview}
+\end{figure}
+
+\section{Discussion}
+
+The ordering matches earlier work \cite{lee2021}\footnote{See also the
+survey \cite{gamma2023}.}. The complete picture supports the claim.
+
+\begin{thebibliography}{9}
+
+\bibitem{smith2020} J. Smith. Cost Principles. 2020.
+
+\bibitem{jones2019} A. Jones. Project Notes. 2019.
+
+\bibitem{lee2021} K. Lee. Learning Systems. 2021.
+
+\bibitem{gamma2023} G. Gamma. A Survey. 2023.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,8 @@
+[{"service":"api-gateway","port":8080,"instances":3,"health":"ok","dependencies":["auth-svc","cache"]},
+ {"service":"auth-svc","port":8081,"instances":2,"health":"degraded","dependencies":["db-primary"]},
+ {"service":"cache","port":6379,"instances":1,"health":"ok","dependencies":[]},
+ {"service":"db-primary","port":5432,"instances":1,"health":"ok","dependencies":[]},
+ {"service":"worker","port":0,"instances":5,"health":"ok","dependencies":["cache","db-primary"]},
+ {"service":"webui","port":3000,"instances":2,"health":"ok","dependencies":["api-gateway"]},
+ {"service":"notifier","port":0,"instances":1,"health":"critical","dependencies":["cache"]},
+ {"service":"scheduler","port":0,"instances":2,"health":"ok","dependencies":["db-primary","cache"]}]

@@ -1,0 +1,1 @@
+print (open --raw "orders.tsv" | lines | skip 1 | str join (char nl) | from tsv -n | where column6 == "Electronics" | get column5 | into float | math avg | math round)

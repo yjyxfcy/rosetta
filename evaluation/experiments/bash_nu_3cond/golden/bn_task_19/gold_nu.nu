@@ -1,0 +1,1 @@
+open "servers.json" | where {|r| $r.mem > 85 } | get host | each {|x| $"($x)"} | str join "\n"

@@ -1,0 +1,1 @@
+tail -n +2 orders.tsv | awk '{s+=$6} END {print s}'

@@ -1,0 +1,1 @@
+tail -n +2 orders.tsv | awk '{c[$5]++} END {for (s in c) print c[s], s}' | sort -k1,1nr

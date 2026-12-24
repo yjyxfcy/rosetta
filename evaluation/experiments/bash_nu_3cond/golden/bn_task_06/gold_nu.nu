@@ -1,0 +1,1 @@
+open --raw "access.log" | lines | first 10 | each {|r| $r | str uppercase} | each {|x| $"($x)"} | str join "\n"

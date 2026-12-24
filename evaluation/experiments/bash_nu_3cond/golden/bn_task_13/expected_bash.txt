@@ -1,0 +1,9 @@
+/index.html 6
+/api/login 5
+/js/app.js 3
+/favicon.ico 3
+/css/style.css 3
+/api/users/42 3
+/api/users 3
+/api/upload 3
+/api/products 3

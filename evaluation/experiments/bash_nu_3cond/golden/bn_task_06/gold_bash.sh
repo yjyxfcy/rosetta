@@ -1,0 +1,1 @@
+cat access.log | head -10 | tr 'a-z' 'A-Z'

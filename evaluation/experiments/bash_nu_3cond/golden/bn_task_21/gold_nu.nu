@@ -1,0 +1,1 @@
+open "configs.json" | where {|r| $r.port > 3000 } | select service port | each {|r| $"($r.service) ($r.port)"} | str join "\n"

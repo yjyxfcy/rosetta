@@ -1,0 +1,33 @@
+\documentclass{article}
+\begin{document}
+
+\section{Introduction}
+
+The loss is computed as follows:
+\begin{equation}
+L = x^2 + \alpha
+\label{eq:loss}
+\end{equation}
+
+\section{Method}
+
+The training uses \texttt{adam} and \texttt{cross-entropy}\footnote{Both
+defaults follow the reference implementation.}. The scores are in Table
+\ref{tab:scores}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lc}
+\textbf{Model} & \textbf{Score} \\
+Baseline & 0.78 \\
+\emph{Proposed} & 0.91 \\
+\end{tabular}
+\caption{Model scores.}
+\label{tab:scores}
+\end{table}
+
+\section{Discussion}
+
+Equation \ref{eq:loss} drives the objective.
+
+\end{document}

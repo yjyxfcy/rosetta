@@ -1,0 +1,1 @@
+jq -r '.[] | select(.status == "ok") | "\(.host) \(.cpu)"' servers.json | head -5

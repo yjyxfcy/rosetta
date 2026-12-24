@@ -1,0 +1,4 @@
+api-gateway 8080
+auth-svc 8081
+cache 6379
+db-primary 5432

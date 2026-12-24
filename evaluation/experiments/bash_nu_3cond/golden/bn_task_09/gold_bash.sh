@@ -1,0 +1,1 @@
+awk '{print $9}' access.log | sort -n | uniq -c | sort -k2,2n | awk '{print $2, $1}'

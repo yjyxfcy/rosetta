@@ -1,0 +1,1 @@
+open --raw "access.log" | lines | each {|l| let p = ($l | split row ' '); {f5: ($p | get 5), f6: ($p | get 6)}} | sort-by {|r| $"($r.f5) ($r.f6)"} | uniq | first 5 | each {|r| $"($r.f5) ($r.f6)"} | str join "\n"
